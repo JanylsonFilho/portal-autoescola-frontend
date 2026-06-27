@@ -40,7 +40,7 @@ export function Login() {
               <div className="inline-flex rounded-[24px] border border-[rgba(214,181,65,0.22)] bg-[rgba(214,181,65,0.05)] px-5 py-3">
                 <img
                   src="/logo-autoescolaximenes.png"
-                  alt="Auto Escola Ximenes"
+                  alt="Autoescola Ximenes"
                   className="h-8 w-auto object-contain sm:h-10"
                 />
               </div>
@@ -53,23 +53,23 @@ export function Login() {
               </h1>
 
               <p className="mt-6 max-w-[470px] text-lg leading-9 text-[rgba(255,255,255,0.68)]">
-                Acompanhe seus alunos, registre avaliacoes e compartilhe dashboards individuais com clareza e profissionalismo.
+                Acompanhe seus alunos, registre avaliações e compartilhe dashboards individuais com clareza e profissionalismo.
               </p>
 
               <div className="mt-10 space-y-4">
                 <FeatureCard
                   icon={<ChecklistIcon />}
-                  title="Avaliacoes por aula"
-                  description="Registre o desempenho dos alunos em cada aula de forma pratica e organizada."
+                  title="Avaliações por aula"
+                  description="Registre o desempenho dos alunos em cada aula de forma prática e organizada."
                 />
                 <FeatureCard
                   icon={<StudentIcon />}
                   title="Acompanhamento do aluno"
-                  description="Monitore o progresso, evolucao e historico completo de cada aluno."
+                  description="Monitore o progresso, evolução e histórico completo de cada aluno."
                 />
                 <FeatureCard
                   icon={<ChartIcon />}
-                  title="Dashboard publico"
+                  title="Dashboard público"
                   description="Compartilhe dashboards individuais com visual profissional e seguro."
                 />
               </div>
@@ -84,20 +84,20 @@ export function Login() {
                 <div className="mx-auto flex items-center justify-center rounded-[26px] border border-[rgba(214,181,65,0.28)] bg-[rgba(214,181,65,0.06)] px-5 py-4 shadow-[0_0_40px_rgba(214,181,65,0.12)]">
                   <img
                     src="/logo-autoescolaximenes.png"
-                    alt="Auto Escola Ximenes"
+                    alt="Autoescola Ximenes"
                     className="h-12 w-auto object-contain"
                   />
                 </div>
                 <h2 className="mt-8 text-3xl font-bold text-white sm:text-4xl">Entrar no portal</h2>
                 <p className="mt-3 text-lg text-[rgba(255,255,255,0.62)]">
-                  Use seu usuario de instrutor para acessar
+                  Use seu usuário de instrutor para acessar
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="mt-10 space-y-6">
                 <div className="space-y-2">
                   <label htmlFor="username" className="text-sm font-medium text-[rgba(255,255,255,0.82)]">
-                    Usuario
+                    Usuário
                   </label>
                   <div className="flex items-center gap-3 rounded-[18px] border border-[rgba(214,181,65,0.16)] bg-[rgba(10,10,10,0.28)] px-4 py-4 focus-within:border-[rgba(214,181,65,0.44)]">
                     <span className="text-[rgba(255,255,255,0.46)]">
@@ -107,7 +107,7 @@ export function Login() {
                       id="username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="Digite seu usuario"
+                      placeholder="Digite seu usuário"
                       required
                       autoComplete="username"
                       className="w-full bg-transparent text-base text-white placeholder:text-[rgba(255,255,255,0.32)]"

@@ -28,7 +28,7 @@ export function CreateStudent() {
     setLoading(true)
 
     if (form.whatsapp.length !== 11) {
-      setError("Informe exatamente 11 digitos no telefone do aluno.")
+      setError("Informe exatamente 11 dígitos no telefone do aluno.")
       setLoading(false)
       return
     }
@@ -43,7 +43,7 @@ export function CreateStudent() {
       setSuccess("Aluno cadastrado com sucesso.")
       setForm({ name: "", whatsapp: "", total_classes: "20" })
     } catch (err) {
-      setError(getApiErrorMessage(err, "Nao foi possivel cadastrar o aluno"))
+      setError(getApiErrorMessage(err, "Não foi possível cadastrar o aluno"))
     } finally {
       setLoading(false)
     }
@@ -52,7 +52,7 @@ export function CreateStudent() {
   async function handleCopyLink() {
     if (!createdStudent) return
     await copyToClipboard(buildDashboardUrl(createdStudent.whatsapp))
-    setSuccess("Link publico copiado com sucesso.")
+    setSuccess("Link público copiado com sucesso.")
   }
 
   return (
@@ -60,16 +60,16 @@ export function CreateStudent() {
       <section className="premium-panel overflow-hidden border-[rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_top_right,_rgba(214,181,65,0.12),_transparent_24%),linear-gradient(180deg,#101113_0%,#18191c_100%)] p-6 lg:p-10">
         <div className="max-w-3xl">
           <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-            Ola, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
+            Olá, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
           </p>
           <p className="mt-8 text-sm font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
-            Cadastro rapido
+            Cadastro rápido
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
             Novo aluno
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-            O instrutor responsavel e a categoria sao definidos automaticamente pelo login atual.
+            O instrutor responsável e a categoria sao definidos automaticamente pelo login atual.
           </p>
         </div>
       </section>
@@ -81,7 +81,7 @@ export function CreateStudent() {
               icon="user"
               title="Instrutor logado"
               value={instructor?.name ?? "-"}
-              description="Instrutor responsavel"
+              description="Instrutor responsável"
             />
             <Divider />
             <ContextRow
@@ -93,9 +93,9 @@ export function CreateStudent() {
             <Divider />
             <ContextRow
               icon="link"
-              title="Link publico"
-              value="O link publico do aluno sera gerado"
-              description="automaticamente apos o cadastro."
+              title="Link público"
+              value="O link público do aluno será gerado"
+              description="automaticamente após o cadastro."
               compact
             />
           </div>
@@ -109,7 +109,7 @@ export function CreateStudent() {
             <div>
               <h2 className="text-3xl font-semibold text-[var(--accent-gold)]">Dados do aluno</h2>
               <p className="mt-2 text-lg text-[rgba(255,255,255,0.62)]">
-                Preencha as informacoes abaixo para cadastrar o novo aluno.
+                Preencha as informações abaixo para cadastrar o novo aluno.
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function CreateStudent() {
 
             <div className="flex items-center gap-3 pt-4 text-sm text-[rgba(255,255,255,0.45)]">
               <FormActionIcon name="lock" />
-              <span>As informacoes podem ser alteradas posteriormente na edicao do aluno.</span>
+              <span>As informações podem ser alteradas posteriormente na edição do aluno.</span>
             </div>
           </form>
 

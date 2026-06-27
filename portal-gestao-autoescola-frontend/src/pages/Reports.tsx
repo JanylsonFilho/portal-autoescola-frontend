@@ -24,7 +24,7 @@ export function Reports() {
         const data = await reportService.getOverview()
         setSummary(data)
       } catch (err) {
-        setError(getApiErrorMessage(err, "Nao foi possivel carregar os relatorios"))
+        setError(getApiErrorMessage(err, "Não foi possível carregar os relatórios"))
       } finally {
         setLoading(false)
       }
@@ -42,9 +42,9 @@ export function Reports() {
       <section className="premium-panel overflow-hidden border-[rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_top_right,_rgba(214,181,65,0.12),_transparent_24%),linear-gradient(180deg,#101113_0%,#18191c_100%)] p-6 lg:p-10">
         <div className="max-w-4xl">
           <p className="text-[15px] font-medium text-[var(--accent-gold)]">Leitura gerencial</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">Relatorios do portal</h1>
+          <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">Relatórios do portal</h1>
           <p className="mt-4 text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-            Use esta area para ter uma visao rapida da operacao: volume de alunos, aulas avaliadas, medias e principais
+            Use esta área para ter uma visao rápida da operação: volume de alunos, aulas avaliadas, médias e principais
             pontos de atencao.
           </p>
         </div>
@@ -54,7 +54,7 @@ export function Reports() {
           <ReportMetric title="Aulas avaliadas" value={String(summary?.evaluationCount ?? 0)} />
           <ReportMetric title="Instrutores cadastrados" value={String(summary?.instructorCount ?? 0)} />
           <ReportMetric
-            title="Media geral da operacao"
+            title="Média geral da operação"
             value={summary && summary.studentCount > 0 ? formatMetric(summary.operationAverage) : "-"}
             highlight
           />
@@ -88,9 +88,9 @@ export function Reports() {
                 helper="Precisam de reforco no acompanhamento"
               />
               <InsightCard
-                title="Media por avaliacao"
+                title="Média por avaliação"
                 value={summary.evaluationCount > 0 ? formatMetric(summary.averagePerEvaluation) : "-"}
-                helper="Media calculada por aula registrada"
+                helper="Média calculada por aula registrada"
                 highlight
               />
             </div>
@@ -98,7 +98,7 @@ export function Reports() {
 
           <section className="premium-panel border-[rgba(255,255,255,0.08)] bg-[linear-gradient(180deg,#141518_0%,#18191c_100%)] p-6 lg:p-8">
             <p className="text-sm uppercase tracking-[0.24em] text-[var(--accent-gold)]">Pontos de melhoria</p>
-            <h2 className="mt-3 text-3xl font-semibold text-white">Criterios com menor media</h2>
+            <h2 className="mt-3 text-3xl font-semibold text-white">Critérios com menor média</h2>
             <div className="mt-6 space-y-4">
               {summary.weakestCriteria.map((criterion) => (
                 <div
@@ -112,7 +112,7 @@ export function Reports() {
                 </div>
               ))}
               {summary.weakestCriteria.length === 0 ? (
-                <p className="text-[var(--text-secondary)]">Ainda nao ha avaliacoes suficientes para analise.</p>
+                <p className="text-[var(--text-secondary)]">Ainda não ha avaliações suficientes para análise.</p>
               ) : null}
             </div>
           </section>

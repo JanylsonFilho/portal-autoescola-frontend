@@ -19,7 +19,7 @@ export function StudentForm({ values, onChange, disabled }: StudentFormProps) {
 
   const phoneError =
     values.whatsapp.length > 0 && values.whatsapp.length !== 11
-      ? "Digite exatamente 11 digitos"
+      ? "Digite exatamente 11 dígitos"
       : undefined
 
   return (
@@ -53,7 +53,7 @@ export function StudentForm({ values, onChange, disabled }: StudentFormProps) {
           />
         </div>
         {phoneError ? <span className="text-xs text-red-400">{phoneError}</span> : null}
-        <p className="text-sm text-[rgba(255,255,255,0.42)]">Digite DDD + numero. Ex.: 85989551746</p>
+        <p className="text-sm text-[rgba(255,255,255,0.42)]">Digite DDD + número. Ex.: 85989551746</p>
       </div>
 
       <Input

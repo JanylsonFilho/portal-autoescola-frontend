@@ -50,7 +50,7 @@ export function Dashboard() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / studentsPerPage))
 
-  const paginatedStudents = useMemo(() => {
+  const páginatedStudents = useMemo(() => {
     const startIndex = (currentPage - 1) * studentsPerPage
     return filtered.slice(startIndex, startIndex + studentsPerPage)
   }, [currentPage, filtered])
@@ -76,13 +76,13 @@ export function Dashboard() {
           <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-3xl">
               <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-                Ola, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
+                Olá, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
               </p>
               <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-                Portal de Evolucao do Aluno
+                Portal de Evolução do Aluno
               </h1>
               <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-                Acompanhe o desempenho dos seus alunos, registre avaliacoes e compartilhe a evolucao com clareza.
+                Acompanhe o desempenho dos seus alunos, registre avaliações e compartilhe a evolução com clareza.
               </p>
             </div>
 
@@ -99,7 +99,7 @@ export function Dashboard() {
                   className="min-w-[220px] gap-3 border-[rgba(214,181,65,0.4)] bg-[rgba(255,255,255,0.02)] px-6 py-4 text-base text-[var(--accent-gold)] hover:bg-[rgba(214,181,65,0.08)]"
                 >
                   <ActionIcon name="star" />
-                  Nova avaliacao
+                  Nova avaliação
                 </Button>
               </Link>
             </div>
@@ -120,7 +120,7 @@ export function Dashboard() {
             />
             <SummaryCard
               icon={<MetricIcon tone="gold" name="star" />}
-              label="Media geral"
+              label="Média geral"
               value={avg ? avg.toFixed(1).replace(".", ",") : "-"}
               description="desempenho medio"
             />
@@ -128,7 +128,7 @@ export function Dashboard() {
             <div className="rounded-[28px] border border-[rgba(255,255,255,0.08)] bg-[linear-gradient(180deg,rgba(43,39,31,0.96)_0%,rgba(35,33,27,0.98)_100%)] p-6">
               <div className="flex items-center gap-3 text-[15px] text-white">
                 <MetricIcon tone="neutral" name="search" />
-                <span>Busca rapida</span>
+                <span>Busca rápida</span>
               </div>
               <input
                 placeholder="Digite o nome do aluno..."
@@ -156,7 +156,7 @@ export function Dashboard() {
                 </span>
               </div>
               <p className="mt-3 text-lg text-[rgba(255,255,255,0.52)]">
-                Visualize o progresso, medias e avaliacoes dos seus alunos.
+                Visualize o progresso, médias e avaliações dos seus alunos.
               </p>
             </div>
           </div>
@@ -175,11 +175,11 @@ export function Dashboard() {
           )}
 
           <div className="space-y-4">
-            {paginatedStudents.map((student) => (
+            {páginatedStudents.map((student) => (
               <StudentCard
                 key={student.id}
                 student={student}
-                onCopied={() => showToast("Link copiado para a area de transferencia!")}
+                onCopied={() => showToast("Link copiado para a área de transferencia!")}
               />
             ))}
           </div>
@@ -187,7 +187,7 @@ export function Dashboard() {
           {!loading && !error && filtered.length > 0 ? (
             <div className="flex flex-col gap-4 border-t border-[rgba(255,255,255,0.08)] pt-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-base text-[rgba(255,255,255,0.46)]">
-                Mostrando {paginatedStudents.length} aluno(s) nesta pagina de um total de {filtered.length}
+                Mostrando {páginatedStudents.length} aluno(s) nesta página de um total de {filtered.length}
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -199,7 +199,7 @@ export function Dashboard() {
                   Anterior
                 </button>
                 <span className="text-sm text-[rgba(255,255,255,0.62)]">
-                  Pagina {currentPage} de {totalPages}
+                  Página {currentPage} de {totalPages}
                 </span>
                 <button
                   type="button"
@@ -207,7 +207,7 @@ export function Dashboard() {
                   disabled={currentPage === totalPages}
                   className="rounded-xl border border-[rgba(214,181,65,0.2)] bg-[rgba(255,255,255,0.02)] px-4 py-2 text-sm text-[rgba(255,255,255,0.8)] transition hover:bg-[rgba(255,255,255,0.05)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Proxima
+                  Próxima
                 </button>
               </div>
             </div>

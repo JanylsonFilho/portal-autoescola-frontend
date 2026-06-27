@@ -18,7 +18,7 @@ export function EditStudent() {
   useEffect(() => {
     async function loadStudent() {
       if (Number.isNaN(studentId)) {
-        setError("Aluno invalido")
+        setError("Aluno inválido")
         setLoading(false)
         return
       }
@@ -31,7 +31,7 @@ export function EditStudent() {
           total_classes: String(student.total_classes),
         })
       } catch (err) {
-        setError(getApiErrorMessage(err, "Nao foi possivel carregar o aluno"))
+        setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
       } finally {
         setLoading(false)
       }
@@ -43,7 +43,7 @@ export function EditStudent() {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (form.whatsapp.length !== 11) {
-      setError("Informe exatamente 11 digitos no telefone do aluno.")
+      setError("Informe exatamente 11 dígitos no telefone do aluno.")
       return
     }
 
@@ -57,7 +57,7 @@ export function EditStudent() {
       })
       navigate(`/alunos/${studentId}`)
     } catch (err) {
-      setError(getApiErrorMessage(err, "Nao foi possivel salvar as alteracoes"))
+      setError(getApiErrorMessage(err, "Não foi possível salvar as alteracoes"))
     } finally {
       setSaving(false)
     }
@@ -86,7 +86,7 @@ export function EditStudent() {
             Editar aluno
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-            Atualize os dados do aluno. Se o telefone mudar, o link publico do dashboard sera atualizado automaticamente.
+            Atualize os dados do aluno. Se o telefone mudar, o link público do dashboard será atualizado automaticamente.
           </p>
         </div>
       </section>

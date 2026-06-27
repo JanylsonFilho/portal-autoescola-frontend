@@ -9,7 +9,7 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
     }
 
     if (error.code === "ERR_NETWORK") {
-      return "Nao foi possivel conectar ao servidor. Verifique se o backend esta em execucao."
+      return "Não foi possível conectar ao servidor. Verifique se o backend esta em execucao."
     }
 
     if (error.code === "ECONNABORTED") {
@@ -17,7 +17,7 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
     }
 
     if (!error.response) {
-      return "Nao foi possivel obter resposta do servidor."
+      return "Não foi possível obter resposta do servidor."
     }
   }
 

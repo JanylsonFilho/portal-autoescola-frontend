@@ -98,7 +98,7 @@ export function Settings() {
         const data = await instructorService.list()
         setPanelUsers(data)
       } catch (error) {
-        setAdminError(getApiErrorMessage(error, "Nao foi possivel carregar os usuarios do painel"))
+        setAdminError(getApiErrorMessage(error, "Não foi possível carregar os usuários do painel"))
       } finally {
         setLoadingUsers(false)
       }
@@ -157,10 +157,10 @@ export function Settings() {
     try {
       await instructorService.create(createForm)
       setCreateForm(initialCreateForm)
-      setAdminSuccess("Usuario do painel cadastrado com sucesso.")
+      setAdminSuccess("Usuário do painel cadastrado com sucesso.")
       await reloadPanelUsers()
     } catch (error) {
-      setAdminError(getApiErrorMessage(error, "Nao foi possivel cadastrar o usuario do painel"))
+      setAdminError(getApiErrorMessage(error, "Não foi possível cadastrar o usuário do painel"))
     } finally {
       setSavingCreate(false)
     }
@@ -181,7 +181,7 @@ export function Settings() {
         await reloadPanelUsers()
       }
     } catch (error) {
-      setProfileError(getApiErrorMessage(error, "Nao foi possivel atualizar o seu perfil"))
+      setProfileError(getApiErrorMessage(error, "Não foi possível atualizar o seu perfil"))
     } finally {
       setSavingProfile(false)
     }
@@ -220,7 +220,7 @@ export function Settings() {
 
     try {
       await instructorService.update(editingUserId, editForm)
-      setEditSuccess("Usuario do painel atualizado com sucesso.")
+      setEditSuccess("Usuário do painel atualizado com sucesso.")
       await reloadPanelUsers()
 
       if (editingUserId === currentInstructor?.id) {
@@ -229,14 +229,14 @@ export function Settings() {
 
       setEditingUserId(null)
     } catch (error) {
-      setEditError(getApiErrorMessage(error, "Nao foi possivel atualizar este usuario"))
+      setEditError(getApiErrorMessage(error, "Não foi possível atualizar este usuário"))
     } finally {
       setSavingEdit(false)
     }
   }
 
   if (authLoading || !currentInstructor) {
-    return <p className="text-[var(--text-secondary)]">Carregando configuracoes...</p>
+    return <p className="text-[var(--text-secondary)]">Carregando configurações...</p>
   }
 
   return (
@@ -247,22 +247,22 @@ export function Settings() {
             {isAdmin ? "Gestao de acessos" : "Meu perfil"}
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-            {isAdmin ? "Usuarios do painel" : "Configuracoes da conta"}
+            {isAdmin ? "Usuários do painel" : "Configurações da conta"}
           </h1>
           <p className="mt-4 text-lg leading-9 text-[rgba(255,255,255,0.72)]">
             {isAdmin
-              ? "Gerencie administradores e instrutores do painel em um unico lugar, com permissoes separadas por perfil."
+              ? "Gerencie administradores e instrutores do painel em um único lugar, com permissoes separadas por perfil."
               : "Atualize seus dados de acesso com praticidade, sem depender de ajustes manuais no banco."}
           </p>
         </div>
 
         {isAdmin ? (
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <SetupMetric title="Usuarios ativos" value={String(panelUsers.length)} />
+            <SetupMetric title="Usuários ativos" value={String(panelUsers.length)} />
             <SetupMetric
               title="Categoria mais usada"
               value={mostUsedCategory}
-              helper="Baseado nos usuarios cadastrados"
+              helper="Baseado nos usuários cadastrados"
             />
             <SetupMetric
               title="Controle de acesso"
@@ -278,7 +278,7 @@ export function Settings() {
         <div className="grid gap-6 xl:grid-cols-[460px_minmax(0,1fr)]">
           <section className="premium-panel border-[rgba(214,181,65,0.18)] bg-[linear-gradient(180deg,rgba(31,32,35,0.98)_0%,rgba(25,26,29,0.98)_100%)] p-6 lg:p-8">
             <p className="text-sm uppercase tracking-[0.24em] text-[var(--accent-gold)]">Novo acesso</p>
-            <h2 className="mt-3 text-3xl font-semibold text-white">Cadastrar usuario</h2>
+            <h2 className="mt-3 text-3xl font-semibold text-white">Cadastrar usuário</h2>
 
             <form onSubmit={handleCreateUser} className="mt-6 space-y-4">
               <Input
@@ -290,7 +290,7 @@ export function Settings() {
                 className="py-4 text-base"
               />
               <Input
-                label="Usuario de acesso"
+                label="Usuário de acesso"
                 value={createForm.username}
                 onChange={(event) => updateCreateField("username", event.target.value)}
                 placeholder="Ex.: janylson"
@@ -334,7 +334,7 @@ export function Settings() {
               <div className="pt-2">
                 <Button type="submit" loading={savingCreate} className="w-full gap-3 py-4 text-base">
                   <SettingsIcon name="plus-user" />
-                  Salvar usuario
+                  Salvar usuário
                 </Button>
               </div>
             </form>
@@ -345,7 +345,7 @@ export function Settings() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm uppercase tracking-[0.24em] text-[var(--accent-gold)]">Equipe atual</p>
-                  <h2 className="mt-3 text-3xl font-semibold text-white">Usuarios cadastrados</h2>
+                  <h2 className="mt-3 text-3xl font-semibold text-white">Usuários cadastrados</h2>
                 </div>
                 <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] px-4 py-3 text-base text-white">
                   {panelUsers.length} cadastro{panelUsers.length === 1 ? "" : "s"}
@@ -382,7 +382,7 @@ export function Settings() {
 
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Button type="button" variant="secondary" onClick={() => startEditingUser(user)}>
-                          Editar usuario
+                          Editar usuário
                         </Button>
                       </div>
 
@@ -397,7 +397,7 @@ export function Settings() {
                               className="py-4 text-base"
                             />
                             <Input
-                              label="Usuario de acesso"
+                              label="Usuário de acesso"
                               value={editForm.username}
                               onChange={(event) => updateEditField("username", event.target.value)}
                               required
@@ -420,7 +420,7 @@ export function Settings() {
                                 <p className="text-sm font-medium text-[var(--text-secondary)]">Perfil de acesso</p>
                                 <p className="mt-2 text-white">Administrador</p>
                                 <p className="mt-2 text-xs text-[rgba(255,255,255,0.52)]">
-                                  O perfil da sua propria conta nao pode ser alterado por seguranca.
+                                  O perfil da sua própria conta não pode ser alterado por segurança.
                                 </p>
                               </div>
                             ) : (
@@ -462,7 +462,7 @@ export function Settings() {
                   ))}
 
                   {panelUsers.length === 0 ? (
-                    <p className="text-[var(--text-secondary)]">Nenhum usuario cadastrado ainda.</p>
+                    <p className="text-[var(--text-secondary)]">Nenhum usuário cadastrado ainda.</p>
                   ) : null}
                 </div>
               ) : null}
@@ -470,7 +470,7 @@ export function Settings() {
 
             <OwnProfileSection
               title="Meu perfil administrativo"
-              subtitle="Atualize seus dados pessoais sem sair da area de gestao."
+              subtitle="Atualize seus dados pessoais sem sair da área de gestao."
               form={profileForm}
               saving={savingProfile}
               error={profileError}
@@ -534,7 +534,7 @@ function OwnProfileSection({
             className="py-4 text-base"
           />
           <Input
-            label="Usuario de acesso"
+            label="Usuário de acesso"
             value={form.username}
             onChange={(event) => onFieldChange("username", event.target.value)}
             required

@@ -20,7 +20,7 @@ export function Evaluations() {
         const data = await evaluationService.listAll()
         setEvaluations(data)
       } catch (err) {
-        setError(getApiErrorMessage(err, "Nao foi possivel carregar as avaliacoes"))
+        setError(getApiErrorMessage(err, "Não foi possível carregar as avaliações"))
       } finally {
         setLoading(false)
       }
@@ -51,17 +51,17 @@ export function Evaluations() {
           <div className="max-w-4xl">
             <p className="text-[15px] font-medium text-[var(--accent-gold)]">Acompanhamento operacional</p>
             <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-              Avaliacoes registradas
+              Avaliações registradas
             </h1>
             <p className="mt-4 text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-              Veja todas as aulas avaliadas, encontre rapidamente um aluno e retome o historico sem precisar abrir a lista completa.
+              Veja todas as aulas avaliadas, encontre rapidamente um aluno e retome o histórico sem precisar abrir a lista completa.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:min-w-[420px]">
-            <MetricCard label="Avaliacoes no painel" value={String(evaluations.length)} helper="aulas registradas" />
+            <MetricCard label="Avaliações no painel" value={String(evaluations.length)} helper="aulas registradas" />
             <MetricCard
-              label="Media das avaliacoes"
+              label="Média das avaliações"
               value={
                 evaluations.length > 0
                   ? (
@@ -85,7 +85,7 @@ export function Evaluations() {
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar por aluno, numero da aula ou observacao"
+                placeholder="Buscar por aluno, número da aula ou observacao"
                 className="w-full bg-transparent text-lg text-white placeholder:text-[rgba(255,255,255,0.4)] outline-none"
               />
             </div>
@@ -105,7 +105,7 @@ export function Evaluations() {
 
       {!loading && !error && filtered.length === 0 ? (
         <section className="premium-panel border-[rgba(255,255,255,0.08)] bg-[linear-gradient(180deg,#141518_0%,#18191c_100%)] p-10 text-center text-[var(--text-secondary)]">
-          Nenhuma avaliacao encontrada.
+          Nenhuma avaliação encontrada.
         </section>
       ) : null}
 
@@ -126,12 +126,12 @@ export function Evaluations() {
                   </div>
                   <h2 className="mt-4 text-2xl font-semibold text-white">{evaluation.student_name}</h2>
                   <p className="mt-3 text-[rgba(255,255,255,0.68)]">
-                    {evaluation.observations?.trim() || "Sem observacoes registradas nesta aula."}
+                    {evaluation.observations?.trim() || "Sem observações registradas nesta aula."}
                   </p>
                 </div>
 
                 <div className="rounded-[22px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)] px-4 py-4">
-                  <p className="text-xs uppercase tracking-[0.24em] text-[rgba(255,255,255,0.5)]">Media</p>
+                  <p className="text-xs uppercase tracking-[0.24em] text-[rgba(255,255,255,0.5)]">Média</p>
                   <p className="mt-3 text-4xl font-bold text-[var(--accent-gold)]">
                     {Number(evaluation.average || 0).toFixed(1).replace(".", ",")}
                   </p>
@@ -147,7 +147,7 @@ export function Evaluations() {
                   <Link to={`/alunos/${evaluation.student_id}/avaliacoes/nova`}>
                     <Button className="w-full gap-3 py-3.5 text-base">
                       <PanelIcon name="star" />
-                      Nova avaliacao
+                      Nova avaliação
                     </Button>
                   </Link>
                 </div>
@@ -158,9 +158,9 @@ export function Evaluations() {
                 <ScoreCell label="Marchas" value={evaluation.gears_score} />
                 <ScoreCell label="Baliza" value={evaluation.parking_score} />
                 <ScoreCell label="Retrovisores" value={evaluation.mirrors_score} />
-                <ScoreCell label="Sinalizacao" value={evaluation.signaling_score} />
+                <ScoreCell label="Sinalização" value={evaluation.signaling_score} />
                 <ScoreCell label="Controle emocional" value={evaluation.emotional_control_score} />
-                <ScoreCell label="Seguranca geral" value={evaluation.general_safety_score} />
+                <ScoreCell label="Segurança geral" value={evaluation.general_safety_score} />
               </div>
             </article>
           ))}

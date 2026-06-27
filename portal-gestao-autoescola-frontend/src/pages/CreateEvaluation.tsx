@@ -16,9 +16,9 @@ const scoreFields = [
   { key: "gears_score", label: "Marchas", hint: "Trocas com tempo e suavidade" },
   { key: "parking_score", label: "Baliza", hint: "Precisao nas manobras" },
   { key: "mirrors_score", label: "Retrovisores", hint: "Leitura do ambiente" },
-  { key: "signaling_score", label: "Sinalizacao", hint: "Uso correto de seta e comunicacao" },
+  { key: "signaling_score", label: "Sinalização", hint: "Uso correto de seta e comunicação" },
   { key: "emotional_control_score", label: "Controle emocional", hint: "Calma e resposta a pressao" },
-  { key: "general_safety_score", label: "Seguranca geral", hint: "Conducao segura na aula" },
+  { key: "general_safety_score", label: "Segurança geral", hint: "Condução segura na aula" },
 ] as const
 
 type ScoreKey = (typeof scoreFields)[number]["key"]
@@ -52,7 +52,7 @@ export function CreateEvaluation() {
   useEffect(() => {
     async function loadStudent() {
       if (Number.isNaN(studentId)) {
-        setError("Aluno invalido")
+        setError("Aluno inválido")
         setLoadingStudent(false)
         return
       }
@@ -60,7 +60,7 @@ export function CreateEvaluation() {
         const data = await studentService.getById(studentId)
         setStudent(data)
       } catch (err) {
-        setError(getApiErrorMessage(err, "Nao foi possivel carregar o aluno"))
+        setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
       } finally {
         setLoadingStudent(false)
       }
@@ -95,7 +95,7 @@ export function CreateEvaluation() {
       })
       navigate(`/alunos/${studentId}`)
     } catch (err) {
-      setError(getApiErrorMessage(err, "Nao foi possivel salvar a avaliacao"))
+      setError(getApiErrorMessage(err, "Não foi possível salvar a avaliação"))
     } finally {
       setLoading(false)
     }
@@ -122,13 +122,13 @@ export function CreateEvaluation() {
       <section className="premium-panel overflow-hidden border-[rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_top_right,_rgba(214,181,65,0.12),_transparent_24%),linear-gradient(180deg,#101113_0%,#18191c_100%)] p-6 lg:p-10">
         <div className="max-w-3xl">
           <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-            Ola, Janylson! <span className="ml-1">👋</span>
+            Olá, Janylson! <span className="ml-1">👋</span>
           </p>
           <p className="mt-8 text-sm font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
-            Nova avaliacao
+            Nova avaliação
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-            Registrar avaliacao
+            Registrar avaliação
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">
             Preencha os dados abaixo para registrar o desempenho do aluno nesta aula.
@@ -155,7 +155,7 @@ export function CreateEvaluation() {
 
           <div className="space-y-5">
             <InfoRow icon="category" title="Categoria" value={student?.category ?? "-"} />
-            <InfoRow icon="instructor" title="Instrutor responsavel" value={student?.instructor_name ?? "-"} />
+            <InfoRow icon="instructor" title="Instrutor responsável" value={student?.instructor_name ?? "-"} />
             <InfoRow icon="lessons" title="Aulas realizadas" value={`${student?.evaluated_classes ?? 0}/${student?.total_classes ?? 0}`} />
             <InfoRow
               icon="status"
@@ -166,24 +166,24 @@ export function CreateEvaluation() {
 
           <div className="mt-8 rounded-[24px] border border-[rgba(214,181,65,0.24)] bg-[linear-gradient(180deg,rgba(60,49,24,0.3)_0%,rgba(39,34,24,0.48)_100%)] p-5">
             <p className="text-xs uppercase tracking-[0.32em] text-[rgba(255,255,255,0.62)]">
-              Media da aula (ao salvar)
+              Média da aula (ao salvar)
             </p>
             <p className="mt-4 text-6xl font-bold leading-none text-[var(--accent-gold)]">
               {formatScore(lessonAverage).replace(".", ",")}
             </p>
             <p className="mt-4 text-lg text-[rgba(255,255,255,0.76)]">
-              Previa da media com esta avaliacao
+              Prévia da média com esta avaliação
             </p>
           </div>
         </section>
 
         <section className="rounded-[30px] border border-[rgba(214,181,65,0.18)] bg-[linear-gradient(180deg,rgba(31,32,35,0.98)_0%,rgba(25,26,29,0.98)_100%)] p-6 shadow-[0_30px_70px_rgba(0,0,0,0.32)]">
-          <h2 className="text-[22px] font-semibold text-white">Dados da avaliacao</h2>
+          <h2 className="text-[22px] font-semibold text-white">Dados da avaliação</h2>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-6">
             <div className="grid gap-4 md:grid-cols-2">
               <Input
-                label="Numero da aula"
+                label="Número da aula"
                 type="number"
                 min={1}
                 value={form.lesson_number}
@@ -231,7 +231,7 @@ export function CreateEvaluation() {
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="observations" className="text-sm font-medium text-[var(--text-secondary)]">
-                Observacoes
+                Observações
               </label>
               <textarea
                 id="observations"
@@ -239,7 +239,7 @@ export function CreateEvaluation() {
                 onChange={(event) => updateField("observations", event.target.value)}
                 rows={5}
                 maxLength={500}
-                placeholder="Descreva pontos fortes, pontos de atencao e observacoes gerais da aula..."
+                placeholder="Descreva pontos fortes, pontos de atenção e observações gerais da aula..."
                 className="rounded-2xl border border-[rgba(111,102,72,0.4)] bg-[var(--bg-input)] px-4 py-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)] focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
               <p className="text-right text-sm text-[rgba(255,255,255,0.42)]">
@@ -256,7 +256,7 @@ export function CreateEvaluation() {
             <div className="flex flex-wrap gap-3">
               <Button type="submit" loading={loading} className="min-w-[240px] gap-3 py-4 text-base">
                 <FormIcon name="save" />
-                Salvar avaliacao
+                Salvar avaliação
               </Button>
               <Link to={`/alunos/${studentId}`}>
                 <Button type="button" variant="ghost" className="min-w-[180px] py-4 text-base">

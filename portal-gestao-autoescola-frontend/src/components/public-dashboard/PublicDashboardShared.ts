@@ -5,9 +5,9 @@ export const publicDashboardLabels: Record<string, string> = {
   marchas: "Marchas",
   baliza: "Baliza",
   retrovisores: "Retrovisores",
-  sinalizacao: "Sinalizacao",
+  sinalização: "Sinalização",
   controle_emocional: "Controle emocional",
-  seguranca_geral: "Seguranca geral",
+  segurança_geral: "Segurança geral",
 }
 
 export function chunkEvaluations(

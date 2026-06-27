@@ -30,7 +30,7 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
             {student.name.charAt(0).toUpperCase()}
             <span
               className={`absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-[#2b271f] ${
-                student.status === "Atencao necessaria" ? "bg-[#a3a3a3]" : "bg-[#67d48f]"
+                student.status === "Atenção necessaria" ? "bg-[#a3a3a3]" : "bg-[#67d48f]"
               }`}
             />
           </div>
@@ -41,12 +41,12 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <span
                 className={`inline-flex rounded-xl px-3 py-2 text-sm font-semibold ${
-                  student.status === "Atencao necessaria"
+                  student.status === "Atenção necessaria"
                     ? "bg-[rgba(140,140,140,0.15)] text-[#d0d0d0]"
                     : "bg-[rgba(62,120,66,0.2)] text-[#79d88c]"
                 }`}
               >
-                {student.status === "Atencao necessaria" ? "Inativo" : "Ativo"}
+                {student.status === "Atenção necessaria" ? "Inativo" : "Ativo"}
               </span>
               <span className="text-sm text-[rgba(255,255,255,0.5)]">
                 Aluno desde {formatDate(student.created_at)}
@@ -60,7 +60,7 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
         <MetricColumn label="Aulas" value={`${student.evaluated_classes}/${student.total_classes}`} />
 
         <div className="rounded-[20px] border border-[rgba(214,181,65,0.2)] bg-[linear-gradient(180deg,rgba(95,76,28,0.16)_0%,rgba(56,47,28,0.22)_100%)] px-5 py-4">
-          <p className="text-xs uppercase tracking-[0.24em] text-[rgba(255,255,255,0.5)]">Media geral</p>
+          <p className="text-xs uppercase tracking-[0.24em] text-[rgba(255,255,255,0.5)]">Média geral</p>
           <p className="mt-4 text-5xl font-bold leading-none text-[var(--accent-gold)]">
             {generalAverage.toFixed(1).replace(".", ",")}
           </p>
@@ -71,7 +71,7 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
                 : "bg-[rgba(82,200,140,0.12)] text-[#9bdfb5]"
             }`}
           >
-            {generalAverage >= 8 ? "Bom desempenho" : "Em evolucao"}
+            {generalAverage >= 8 ? "Bom desempenho" : "Em evolução"}
           </span>
         </div>
       </div>
@@ -82,7 +82,7 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
           className="w-full gap-3 py-3.5 text-base"
         >
           <CardActionIcon name="star" />
-          Nova avaliacao
+          Nova avaliação
         </Button>
         <Button
           variant="secondary"

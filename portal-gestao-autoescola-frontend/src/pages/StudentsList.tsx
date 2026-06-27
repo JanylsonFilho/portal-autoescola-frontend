@@ -45,7 +45,7 @@ export function StudentsList() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / studentsPerPage))
 
-  const paginatedStudents = useMemo(() => {
+  const páginatedStudents = useMemo(() => {
     const startIndex = (currentPage - 1) * studentsPerPage
     return filtered.slice(startIndex, startIndex + studentsPerPage)
   }, [currentPage, filtered])
@@ -70,13 +70,13 @@ export function StudentsList() {
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-4xl">
               <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-                Ola, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
+                Olá, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
               </p>
               <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
                 Lista completa de acompanhamento
               </h1>
               <p className="mt-4 text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-                Busque por nome ou WhatsApp e acesse rapidamente cadastro, historico e link do dashboard publico.
+                Busque por nome ou WhatsApp e acesse rapidamente cadastro, histórico e link do dashboard público.
               </p>
             </div>
 
@@ -133,11 +133,11 @@ export function StudentsList() {
         </div>
       ) : (
         <section className="space-y-4">
-          {paginatedStudents.map((student) => (
+          {páginatedStudents.map((student) => (
             <StudentCard
               key={student.id}
               student={student}
-              onCopied={() => showToast("Link copiado para a area de transferencia!")}
+              onCopied={() => showToast("Link copiado para a área de transferencia!")}
             />
           ))}
         </section>
@@ -146,7 +146,7 @@ export function StudentsList() {
       {!loading && !error && filtered.length > 0 ? (
         <div className="flex flex-col gap-4 border-t border-[rgba(255,255,255,0.08)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-base text-[rgba(255,255,255,0.46)]">
-            Mostrando {paginatedStudents.length} aluno(s) nesta pagina de um total de {filtered.length}
+            Mostrando {páginatedStudents.length} aluno(s) nesta página de um total de {filtered.length}
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -158,7 +158,7 @@ export function StudentsList() {
               Anterior
             </button>
             <span className="text-sm text-[rgba(255,255,255,0.62)]">
-              Pagina {currentPage} de {totalPages}
+              Página {currentPage} de {totalPages}
             </span>
             <button
               type="button"
@@ -166,7 +166,7 @@ export function StudentsList() {
               disabled={currentPage === totalPages}
               className="rounded-xl border border-[rgba(214,181,65,0.2)] bg-[rgba(255,255,255,0.02)] px-4 py-2 text-sm text-[rgba(255,255,255,0.8)] transition hover:bg-[rgba(255,255,255,0.05)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Proxima
+              Próxima
             </button>
           </div>
         </div>

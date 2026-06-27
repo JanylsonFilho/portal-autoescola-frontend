@@ -17,7 +17,7 @@ export function PublicStudentDashboard() {
   useEffect(() => {
     async function loadDashboard() {
       if (!phone) {
-        setError("Link invalido")
+        setError("Link inválido")
         setLoading(false)
         return
       }
@@ -26,7 +26,7 @@ export function PublicStudentDashboard() {
         const data = await studentService.getPublicDashboard(phone)
         setDashboard(data)
       } catch (err) {
-        setError(getApiErrorMessage(err, "Nao foi possivel carregar o dashboard"))
+        setError(getApiErrorMessage(err, "Não foi possível carregar o dashboard"))
       } finally {
         setLoading(false)
       }
@@ -75,7 +75,7 @@ export function PublicStudentDashboard() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[linear-gradient(180deg,#15140f_0%,#0c0d10_100%)] px-4">
         <div className="rounded-[28px] border border-red-400/30 bg-red-500/10 px-6 py-5 text-sm text-red-200">
-          {error ?? "Dashboard nao encontrado"}
+          {error ?? "Dashboard não encontrado"}
         </div>
       </div>
     )

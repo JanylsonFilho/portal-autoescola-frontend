@@ -17,9 +17,9 @@ const criteriaLabels = [
   { key: "gears_score", label: "Marchas" },
   { key: "parking_score", label: "Baliza" },
   { key: "mirrors_score", label: "Retrovisores" },
-  { key: "signaling_score", label: "Sinalizacao" },
+  { key: "signaling_score", label: "Sinalização" },
   { key: "emotional_control_score", label: "Controle emocional" },
-  { key: "general_safety_score", label: "Seguranca geral" },
+  { key: "general_safety_score", label: "Segurança geral" },
 ] as const
 
 export function StudentDetails() {
@@ -36,7 +36,7 @@ export function StudentDetails() {
   useEffect(() => {
     async function loadStudentDetails() {
       if (Number.isNaN(studentId)) {
-        setError("Aluno invalido")
+        setError("Aluno inválido")
         setLoading(false)
         return
       }
@@ -51,7 +51,7 @@ export function StudentDetails() {
         setStudent(studentData)
         setEvaluations(evaluationsData)
       } catch (err) {
-        setError(getApiErrorMessage(err, "Nao foi possivel carregar o aluno"))
+        setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
       } finally {
         setLoading(false)
       }
@@ -63,18 +63,18 @@ export function StudentDetails() {
   async function handleCopyLink() {
     if (!student) return
     await copyToClipboard(buildDashboardUrl(student.whatsapp))
-    setCopied("Link copiado para a area de transferencia.")
+    setCopied("Link copiado para a área de transferencia.")
     window.setTimeout(() => setCopied(null), 2200)
   }
 
   const latestObservation = useMemo(() => {
-    if (evaluations.length === 0) return "Nenhuma observacao registrada ate o momento."
-    return evaluations[evaluations.length - 1]?.observations || "Sem observacoes nesta aula."
+    if (evaluations.length === 0) return "Nenhuma observacao registrada até o momento."
+    return evaluations[evaluations.length - 1]?.observations || "Sem observações nesta aula."
   }, [evaluations])
 
   const totalPages = Math.max(1, Math.ceil(evaluations.length / evaluationsPerPage))
 
-  const paginatedEvaluations = useMemo(() => {
+  const páginatedEvaluations = useMemo(() => {
     const startIndex = (currentPage - 1) * evaluationsPerPage
     return evaluations.slice(startIndex, startIndex + evaluationsPerPage)
   }, [currentPage, evaluations])
@@ -90,7 +90,7 @@ export function StudentDetails() {
   if (error || !student) {
     return (
       <div className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-        {error ?? "Aluno nao encontrado"}
+        {error ?? "Aluno não encontrado"}
       </div>
     )
   }
@@ -102,7 +102,7 @@ export function StudentDetails() {
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-3xl">
               <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-                Ola, Janylson! <span className="ml-1">👋</span>
+                Olá, Janylson! <span className="ml-1">👋</span>
               </p>
               <div className="mt-5 inline-flex rounded-full border border-[rgba(214,181,65,0.34)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
                 Perfil do aluno
@@ -129,7 +129,7 @@ export function StudentDetails() {
               <Link to={`/alunos/${student.id}/avaliacoes/nova`}>
                 <Button className="min-w-[220px] gap-3 px-6 py-4 text-base">
                   <ActionIcon name="star" />
-                  Nova avaliacao
+                  Nova avaliação
                 </Button>
               </Link>
               <Button
@@ -156,7 +156,7 @@ export function StudentDetails() {
             <MetricCard title="Categoria" value={student.category} icon="badge" />
             <MetricCard title="Instrutor" value={student.instructor_name} icon="user" />
             <MetricCard title="Aulas" value={`${student.evaluated_classes}/${student.total_classes}`} icon="calendar" />
-            <MetricCard title="Media geral" value={formatScore(student.general_average).replace(".", ",")} icon="star" highlight />
+            <MetricCard title="Média geral" value={formatScore(student.general_average).replace(".", ",")} icon="star" highlight />
           </div>
         </div>
       </section>
@@ -173,7 +173,7 @@ export function StudentDetails() {
             <div>
               <h2 className="text-[22px] font-semibold text-white">Resumo do acompanhamento</h2>
               <p className="mt-3 text-[15px] leading-8 text-[rgba(255,255,255,0.62)]">
-                Acompanhe o desempenho do aluno ao longo das aulas e visualize a evolucao nos criterios avaliados pelo instrutor.
+                Acompanhe o desempenho do aluno ao longo das aulas e visualize a evolução nos critérios avaliados pelo instrutor.
               </p>
             </div>
             <span className="text-[rgba(255,255,255,0.55)]">
@@ -186,7 +186,7 @@ export function StudentDetails() {
           <div className="space-y-4">
             <SummaryRow
               icon="period"
-              title="Periodo como aluno"
+              title="Período como aluno"
               value={`Desde ${formatDate(student.created_at)}`}
             />
             <SummaryRow
@@ -204,7 +204,7 @@ export function StudentDetails() {
           <div className="my-6 border-t border-[rgba(255,255,255,0.08)]" />
 
           <div>
-            <h3 className="text-[18px] font-semibold text-white">Observacoes rapidas</h3>
+            <h3 className="text-[18px] font-semibold text-white">Observações rápidas</h3>
             <div className="mt-4 rounded-[20px] border border-[rgba(214,181,65,0.14)] bg-[rgba(17,18,21,0.54)] p-4 text-[15px] leading-8 text-[rgba(255,255,255,0.74)]">
               {latestObservation}
             </div>
@@ -219,7 +219,7 @@ export function StudentDetails() {
 
         <div className="rounded-[30px] border border-[rgba(214,181,65,0.18)] bg-[linear-gradient(180deg,rgba(30,31,35,0.98)_0%,rgba(24,25,28,0.98)_100%)] p-5 shadow-[0_30px_70px_rgba(0,0,0,0.32)]">
           <div>
-            <h2 className="text-[22px] font-semibold text-white">Historico de aulas avaliadas</h2>
+            <h2 className="text-[22px] font-semibold text-white">Histórico de aulas avaliadas</h2>
             <p className="mt-2 text-[15px] text-[rgba(255,255,255,0.58)]">
               Confira o desempenho do aluno em cada aula realizada.
             </p>
@@ -227,11 +227,11 @@ export function StudentDetails() {
 
           {evaluations.length === 0 ? (
             <p className="mt-6 rounded-[22px] border border-[rgba(214,181,65,0.14)] bg-[rgba(17,18,21,0.54)] px-4 py-8 text-center text-sm text-[rgba(255,255,255,0.66)]">
-              Nenhuma avaliacao registrada ate o momento.
+              Nenhuma avaliação registrada até o momento.
             </p>
           ) : (
             <div className="mt-6 space-y-4">
-              {paginatedEvaluations.map((evaluation) => (
+              {páginatedEvaluations.map((evaluation) => (
                 <div
                   key={evaluation.id}
                   className="rounded-[22px] border border-[rgba(214,181,65,0.14)] bg-[radial-gradient(circle_at_top,_rgba(214,181,65,0.05),_transparent_26%),linear-gradient(180deg,rgba(30,27,22,0.98)_0%,rgba(22,21,18,0.98)_100%)] p-4"
@@ -248,7 +248,7 @@ export function StudentDetails() {
                       </span>
                     </div>
                     <div className="rounded-xl border border-[rgba(214,181,65,0.24)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-sm font-semibold text-[var(--accent-gold)]">
-                      Media da aula {formatScore(evaluation.average).replace(".", ",")}
+                      Média da aula {formatScore(evaluation.average).replace(".", ",")}
                     </div>
                   </div>
 
@@ -270,10 +270,10 @@ export function StudentDetails() {
 
                   <div className="mt-3 rounded-[18px] border border-[rgba(214,181,65,0.12)] bg-[rgba(17,18,21,0.5)] px-4 py-4">
                     <p className="text-[10px] uppercase tracking-[0.22em] text-[rgba(255,255,255,0.42)]">
-                      Observacoes do instrutor
+                      Observações do instrutor
                     </p>
                     <p className="mt-2 text-sm leading-7 text-[rgba(255,255,255,0.76)]">
-                      {evaluation.observations || "Sem observacoes nesta aula."}
+                      {evaluation.observations || "Sem observações nesta aula."}
                     </p>
                   </div>
                 </div>
@@ -281,7 +281,7 @@ export function StudentDetails() {
 
               <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.08)] pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm text-[rgba(255,255,255,0.46)]">
-                  Mostrando {paginatedEvaluations.length} aula(s) nesta pagina
+                  Mostrando {páginatedEvaluations.length} aula(s) nesta página
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
@@ -293,7 +293,7 @@ export function StudentDetails() {
                     Anterior
                   </button>
                   <span className="text-sm text-[rgba(255,255,255,0.62)]">
-                    Pagina {currentPage} de {totalPages}
+                    Página {currentPage} de {totalPages}
                   </span>
                   <button
                     type="button"
@@ -301,7 +301,7 @@ export function StudentDetails() {
                     disabled={currentPage === totalPages}
                     className="rounded-xl border border-[rgba(214,181,65,0.2)] bg-[rgba(255,255,255,0.02)] px-4 py-2 text-sm text-[rgba(255,255,255,0.8)] transition hover:bg-[rgba(255,255,255,0.05)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Proxima
+                    Próxima
                   </button>
                 </div>
               </div>

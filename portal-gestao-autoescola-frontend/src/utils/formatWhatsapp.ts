@@ -11,8 +11,8 @@ export function toLocalWhatsappDigits(value: string): string {
 }
 
 /**
- * Formata um numero de WhatsApp brasileiro para exibicao.
- * Mantem apenas os 11 digitos locais e aplica a mascara (00) 00000-0000.
+ * Formata um número de WhatsApp brasileiro para exibicao.
+ * Mantem apenas os 11 dígitos locais e aplica a mascara (00) 00000-0000.
  */
 export function formatWhatsapp(value: string): string {
   const digits = toLocalWhatsappDigits(value)

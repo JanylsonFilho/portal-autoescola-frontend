@@ -49,9 +49,9 @@ export interface PublicDashboard {
       marchas: number
       baliza: number
       retrovisores: number
-      sinalizacao: number
+      sinalização: number
       controle_emocional: number
-      seguranca_geral: number
+      segurança_geral: number
     }
     observations: string | null
   }[]

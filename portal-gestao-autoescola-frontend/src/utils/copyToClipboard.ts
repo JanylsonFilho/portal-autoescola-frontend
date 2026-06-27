@@ -1,5 +1,5 @@
 /**
- * Copia um texto para a area de transferencia.
+ * Copia um texto para a área de transferencia.
  * Retorna true em caso de sucesso.
  */
 export async function copyToClipboard(text: string): Promise<boolean> {
@@ -7,7 +7,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     await navigator.clipboard.writeText(text)
     return true
   } catch {
-    // Fallback para navegadores sem permissao de clipboard
+    // Fallback para navegadores sem permissão de clipboard
     const textarea = document.createElement("textarea")
     textarea.value = text
     textarea.style.position = "fixed"
@@ -26,7 +26,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 /**
- * Monta a URL publica do dashboard do aluno.
+ * Monta a URL pública do dashboard do aluno.
  */
 export function buildDashboardUrl(whatsapp: string): string {
   return `${window.location.origin}/aluno/${whatsapp}`

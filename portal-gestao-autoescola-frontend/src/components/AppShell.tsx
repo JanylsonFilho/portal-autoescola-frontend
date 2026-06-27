@@ -2,15 +2,15 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom"
 import { useAuth } from "../contexts/AuthContext"
 
 const primaryNavigation = [
-  { to: "/dashboard", label: "Visao geral", icon: "overview" },
+  { to: "/dashboard", label: "Visão geral", icon: "overview" },
   { to: "/alunos", label: "Alunos", icon: "students" },
   { to: "/alunos/novo", label: "Cadastrar aluno", icon: "plus" },
-  { to: "/avaliacoes", label: "Avaliacoes", icon: "star" },
+  { to: "/avaliacoes", label: "Avaliações", icon: "star" },
 ]
 
 const secondaryNavigation = [
-  { to: "/relatorios", label: "Relatorios", icon: "chart" },
-  { to: "/configuracoes", label: "Configuracoes", icon: "settings" },
+  { to: "/relatorios", label: "Relatórios", icon: "chart" },
+  { to: "/configuracoes", label: "Configurações", icon: "settings" },
 ]
 
 export function AppShell() {
@@ -33,12 +33,12 @@ export function AppShell() {
             <div className="flex items-center gap-3">
               <img
                 src="/logo-autoescolaximenes.png"
-                alt="Auto Escola Ximenes"
+                alt="Autoescola Ximenes"
                 className="h-12 w-auto object-contain"
               />
               <div>
                 <p className="text-xs uppercase tracking-[0.3em] text-[var(--text-muted)]">Portal oficial</p>
-                <h1 className="text-[15px] font-semibold text-white">Painel da Auto Escola</h1>
+                <h1 className="text-[15px] font-semibold text-white">Painel da Autoescola</h1>
               </div>
             </div>
             <button

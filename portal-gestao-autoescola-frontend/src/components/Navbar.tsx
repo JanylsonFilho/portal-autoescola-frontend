@@ -20,11 +20,11 @@ export function Navbar() {
         >
           <img
             src="/logo-autoescolaximenes.png"
-            alt="Auto Escola Ximenes"
+            alt="Autoescola Ximenes"
             className="h-10 w-auto object-contain"
           />
           <div className="leading-tight">
-            <p className="text-sm font-bold text-zinc-100">Portal da Auto Escola</p>
+            <p className="text-sm font-bold text-zinc-100">Portal da Autoescola</p>
             <p className="text-xs text-[#bdb594]">Acompanhamento de alunos</p>
           </div>
         </button>

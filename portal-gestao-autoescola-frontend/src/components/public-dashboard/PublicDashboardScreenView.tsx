@@ -41,15 +41,15 @@ export function PublicDashboardScreenView({
           <div className="inline-flex rounded-[22px] border border-[rgba(214,181,65,0.28)] bg-[rgba(92,76,22,0.14)] px-4 py-3">
             <img
               src="/logo-autoescolaximenes.png"
-              alt="Auto Escola Ximenes"
+              alt="Autoescola Ximenes"
               className="h-8 w-auto object-contain sm:h-10"
             />
           </div>
           <h1 className="mt-6 text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl">
-            Evolucao do Aluno
+            Evolução do Aluno
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[rgba(255,255,255,0.72)] sm:text-lg">
-            Acompanhe aula por aula o desempenho, a media registrada e os pontos de melhoria.
+            Acompanhe aula por aula o desempenho, a média registrada e os pontos de melhoria.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -67,7 +67,7 @@ export function PublicDashboardScreenView({
           <PublicMetric label="Categoria" value={dashboard.category} icon="shield" />
           <PublicMetric label="Instrutor" value={dashboard.instructor_name} icon="instructor" />
           <PublicMetric
-            label="Media atual"
+            label="Média atual"
             value={formatScore(dashboard.general_average).replace(".", ",")}
             icon="star"
             highlight
@@ -96,9 +96,9 @@ export function PublicDashboardScreenView({
               <PanelIcon name="chart" />
             </span>
             <div>
-              <h2 className="text-[34px] font-semibold tracking-[-0.03em] text-white">Evolucao por aula</h2>
+              <h2 className="text-[34px] font-semibold tracking-[-0.03em] text-white">Evolução por aula</h2>
               <p className="text-sm text-[rgba(255,255,255,0.56)]">
-                Progresso da media geral ao longo das aulas.
+                Progresso da média geral ao longo das aulas.
               </p>
             </div>
           </div>
@@ -116,7 +116,7 @@ export function PublicDashboardScreenView({
                 <XAxis dataKey="lesson_number" stroke="#b4a26f" tickLine={false} axisLine={false} />
                 <YAxis domain={[0, 10]} stroke="#b4a26f" tickLine={false} axisLine={false} />
                 <Tooltip
-                  formatter={(value) => [`Media ${formatScore(value).replace(".", ",")}`, ""]}
+                  formatter={(value) => [`Média ${formatScore(value).replace(".", ",")}`, ""]}
                   contentStyle={{
                     backgroundColor: "#1f1d18",
                     border: "1px solid rgba(214,181,65,0.24)",
@@ -147,9 +147,9 @@ export function PublicDashboardScreenView({
                 <PanelIcon name="latest" />
               </span>
               <div>
-                <h2 className="text-[34px] font-semibold tracking-[-0.03em] text-white">Ultima avaliacao</h2>
+                <h2 className="text-[34px] font-semibold tracking-[-0.03em] text-white">Última avaliação</h2>
                 <p className="text-sm text-[rgba(255,255,255,0.56)]">
-                  Resumo rapido da aula mais recente.
+                  Resumo rápido da aula mais recente.
                 </p>
               </div>
             </div>
@@ -161,7 +161,7 @@ export function PublicDashboardScreenView({
                   <p className="text-sm text-[rgba(255,255,255,0.64)]">{formatDate(latestEvaluation.lesson_date)}</p>
                 </div>
                 <div className="rounded-xl border border-[rgba(214,181,65,0.24)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-sm font-semibold text-[var(--accent-gold)]">
-                  Media {formatScore(latestEvaluation.average).replace(".", ",")}
+                  Média {formatScore(latestEvaluation.average).replace(".", ",")}
                 </div>
               </div>
 
@@ -182,7 +182,7 @@ export function PublicDashboardScreenView({
               </div>
 
               <p className="mt-4 text-sm leading-7 text-[rgba(255,255,255,0.74)]">
-                {latestEvaluation.observations || "Sem observacoes registradas na ultima aula."}
+                {latestEvaluation.observations || "Sem observações registradas na última aula."}
               </p>
             </div>
           </section>
@@ -194,9 +194,9 @@ export function PublicDashboardScreenView({
               <PanelIcon name="sheet" />
             </span>
             <div>
-              <h2 className="text-[34px] font-semibold tracking-[-0.03em] text-white">Ficha de evolucao por aula</h2>
+              <h2 className="text-[34px] font-semibold tracking-[-0.03em] text-white">Ficha de evolução por aula</h2>
               <p className="text-sm text-[rgba(255,255,255,0.56)]">
-                Cada bloco mostra a media, os criterios avaliados e as observacoes daquela aula.
+                Cada bloco mostra a média, os critérios avaliados e as observações daquela aula.
               </p>
             </div>
           </div>
@@ -204,8 +204,8 @@ export function PublicDashboardScreenView({
           <div className="mt-5 space-y-4">
             {dashboard.evaluations.length === 0 ? (
               <div className="rounded-[22px] border border-[rgba(214,181,65,0.16)] bg-[rgba(20,20,18,0.72)] p-5 text-sm text-[rgba(255,255,255,0.72)]">
-                Nenhuma aula foi avaliada ainda. Assim que o instrutor registrar a primeira avaliacao,
-                este painel sera atualizado automaticamente.
+                Nenhuma aula foi avaliada ainda. Assim que o instrutor registrar a primeira avaliação,
+                este painel será atualizado automaticamente.
               </div>
             ) : (
               paginatedEvaluations.map((evaluation) => (
@@ -225,7 +225,7 @@ export function PublicDashboardScreenView({
                       </span>
                     </div>
                     <div className="rounded-xl border border-[rgba(214,181,65,0.24)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-sm font-semibold text-[var(--accent-gold)]">
-                      Media da aula {formatScore(evaluation.average).replace(".", ",")}
+                      Média da aula {formatScore(evaluation.average).replace(".", ",")}
                     </div>
                   </div>
 
@@ -249,10 +249,10 @@ export function PublicDashboardScreenView({
 
                   <div className="mt-3 rounded-[18px] border border-[rgba(214,181,65,0.14)] bg-[rgba(17,18,21,0.5)] px-4 py-4">
                     <p className="text-[10px] uppercase tracking-[0.22em] text-[rgba(255,255,255,0.42)]">
-                      Observacoes do instrutor
+                      Observações do instrutor
                     </p>
                     <p className="mt-2 text-sm leading-7 text-[rgba(255,255,255,0.76)]">
-                      {evaluation.observations || "Sem observacoes nesta aula."}
+                      {evaluation.observations || "Sem observações nesta aula."}
                     </p>
                   </div>
                 </div>
@@ -263,7 +263,7 @@ export function PublicDashboardScreenView({
           {dashboard.evaluations.length > 0 ? (
             <div className="mt-5 flex flex-col gap-3 border-t border-[rgba(214,181,65,0.14)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-[rgba(255,255,255,0.46)]">
-                Mostrando {paginatedEvaluations.length} ficha(s) nesta pagina
+                Mostrando {paginatedEvaluations.length} ficha(s) nesta página
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -275,7 +275,7 @@ export function PublicDashboardScreenView({
                   Anterior
                 </button>
                 <span className="text-sm text-[rgba(255,255,255,0.62)]">
-                  Pagina {currentPage} de {totalPages}
+                  Página {currentPage} de {totalPages}
                 </span>
                 <button
                   type="button"
@@ -283,7 +283,7 @@ export function PublicDashboardScreenView({
                   disabled={currentPage === totalPages}
                   className="rounded-xl border border-[rgba(214,181,65,0.2)] bg-[rgba(255,255,255,0.02)] px-4 py-2 text-sm text-[rgba(255,255,255,0.8)] transition hover:bg-[rgba(255,255,255,0.05)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Proxima
+                  Próxima
                 </button>
               </div>
             </div>

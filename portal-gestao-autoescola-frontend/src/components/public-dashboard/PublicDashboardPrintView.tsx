@@ -22,15 +22,15 @@ export function PublicDashboardPrintView({
           <div className="pdf-logo-wrap">
             <img
               src="/logo-autoescolaximenes.png"
-              alt="Auto Escola Ximenes"
+              alt="Autoescola Ximenes"
               className="h-12 w-auto object-contain"
             />
           </div>
           <div className="pdf-hero-copy">
             <span className="pdf-kicker">Relatorio premium do aluno</span>
-            <h1>Evolucao do Aluno</h1>
+            <h1>Evolução do Aluno</h1>
             <p>
-              Acompanhe aula por aula o desempenho, a media registrada e os pontos
+              Acompanhe aula por aula o desempenho, a média registrada e os pontos
               de melhoria.
             </p>
           </div>
@@ -41,7 +41,7 @@ export function PublicDashboardPrintView({
           <SummaryCard label="Categoria" value={dashboard.category} />
           <SummaryCard label="Instrutor" value={dashboard.instructor_name} />
           <SummaryCard
-            label="Media atual"
+            label="Média atual"
             value={formatScore(dashboard.general_average).replace(".", ",")}
             highlight
           />
@@ -60,8 +60,8 @@ export function PublicDashboardPrintView({
         <section className="pdf-section">
           <div className="pdf-section-head">
             <div>
-              <span className="pdf-kicker">Evolucao por aula</span>
-              <h2>Resumo visual da media ao longo das aulas</h2>
+              <span className="pdf-kicker">Evolução por aula</span>
+              <h2>Resumo visual da média ao longo das aulas</h2>
             </div>
           </div>
 
@@ -86,7 +86,7 @@ export function PublicDashboardPrintView({
         </section>
 
         <footer className="pdf-footer">
-          <span>URL publica do aluno: {publicUrl}</span>
+          <span>URL pública do aluno: {publicUrl}</span>
           <span>Gerado em {new Date().toLocaleDateString("pt-BR")}</span>
         </footer>
       </article>
@@ -96,11 +96,11 @@ export function PublicDashboardPrintView({
           <section className="pdf-section">
             <div className="pdf-section-head">
               <div>
-                <span className="pdf-kicker">Ficha de evolucao por aula</span>
+                <span className="pdf-kicker">Ficha de evolução por aula</span>
                 <h2>Acompanhamento detalhado das aulas avaliadas</h2>
               </div>
               <div className="pdf-page-indicator">
-                Pagina {pageIndex + 2} de {evaluationPages.length + 1}
+                Página {pageIndex + 2} de {evaluationPages.length + 1}
               </div>
             </div>
 
@@ -115,7 +115,7 @@ export function PublicDashboardPrintView({
                       <p>{formatDate(evaluation.lesson_date)}</p>
                     </div>
                     <div className="pdf-evaluation-average">
-                      Media da aula {formatScore(evaluation.average).replace(".", ",")}
+                      Média da aula {formatScore(evaluation.average).replace(".", ",")}
                     </div>
                   </header>
 
@@ -129,8 +129,8 @@ export function PublicDashboardPrintView({
                   </div>
 
                   <div className="pdf-observation-card">
-                    <span>Observacoes do instrutor</span>
-                    <p>{evaluation.observations || "Sem observacoes nesta aula."}</p>
+                    <span>Observações do instrutor</span>
+                    <p>{evaluation.observations || "Sem observações nesta aula."}</p>
                   </div>
                 </section>
               ))}
@@ -138,7 +138,7 @@ export function PublicDashboardPrintView({
           </section>
 
           <footer className="pdf-footer">
-            <span>Portal de Evolucao do Aluno</span>
+            <span>Portal de Evolução do Aluno</span>
             <span>{publicUrl}</span>
           </footer>
         </article>
