@@ -75,10 +75,7 @@ export function Dashboard() {
         <div className="p-6 lg:p-10">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-3xl">
-              <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-                Olá, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
-              </p>
-              <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+              <h1 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
                 Portal de Evolução do Aluno
               </h1>
               <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">

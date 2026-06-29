@@ -8,7 +8,6 @@ import type { Student } from "../types/Student"
 import { getApiErrorMessage } from "../utils/getApiErrorMessage"
 
 export function StudentsList() {
-  const { instructor } = useAuth()
   const studentsPerPage = 2
   const [students, setStudents] = useState<Student[]>([])
   const [loading, setLoading] = useState(true)
@@ -16,6 +15,7 @@ export function StudentsList() {
   const [search, setSearch] = useState("")
   const [toast, setToast] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
+  const [isRecentSortActive, setIsRecentSortActive] = useState(false)
 
   useEffect(() => {
     async function loadStudents() {
@@ -36,12 +36,23 @@ export function StudentsList() {
 
   const filtered = useMemo(() => {
     const normalized = search.toLowerCase()
-    return students.filter(
-      (student) =>
-        student.name.toLowerCase().includes(normalized) ||
-        student.whatsapp.toLowerCase().includes(normalized),
-    )
-  }, [search, students])
+    return students
+      .filter(
+        (student) =>
+          student.name.toLowerCase().includes(normalized) ||
+          student.whatsapp.toLowerCase().includes(normalized),
+      )
+      .sort((left, right) => {
+        if (isRecentSortActive) {
+          const byCreatedAt =
+            new Date(right.created_at).getTime() - new Date(left.created_at).getTime()
+          if (byCreatedAt !== 0) return byCreatedAt
+          return right.id - left.id
+        }
+
+        return left.name.localeCompare(right.name, "pt-BR", { sensitivity: "base" })
+      })
+  }, [isRecentSortActive, search, students])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / studentsPerPage))
 
@@ -69,10 +80,7 @@ export function StudentsList() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-4xl">
-              <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-                Olá, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
-              </p>
-              <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+              <h1 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
                 Lista completa de acompanhamento
               </h1>
               <p className="mt-4 text-lg leading-9 text-[rgba(255,255,255,0.72)]">
@@ -107,13 +115,20 @@ export function StudentsList() {
               </div>
               <button
                 type="button"
-                className="inline-flex items-center justify-between gap-3 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)] px-5 py-4 text-lg text-[rgba(255,255,255,0.82)]"
+                onClick={() => setIsRecentSortActive((current) => !current)}
+                className={`inline-flex items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-lg transition ${
+                  isRecentSortActive
+                    ? "border-[rgba(214,181,65,0.52)] bg-[linear-gradient(180deg,#f2d64f_0%,#ebc93d_100%)] text-[#1f1910] shadow-[0_14px_30px_rgba(250,204,21,0.18)]"
+                    : "border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)] text-[rgba(255,255,255,0.82)]"
+                }`}
               >
                 <span className="inline-flex items-center gap-3">
-                  <TopIcon name="sort" />
+                  <TopIcon name="sort" active={isRecentSortActive} />
                   Mais recentes
                 </span>
-                <span className="text-[rgba(255,255,255,0.4)]">⌄</span>
+                <span className={isRecentSortActive ? "text-[#1f1910]/70" : "text-[rgba(255,255,255,0.4)]"}>
+                  ⌄
+                </span>
               </button>
             </div>
           </div>
@@ -181,9 +196,19 @@ export function StudentsList() {
   )
 }
 
-function TopIcon({ name }: { name: "users" | "add-user" | "search" | "sort" }) {
+function TopIcon({
+  name,
+  active = false,
+}: {
+  name: "users" | "add-user" | "search" | "sort"
+  active?: boolean
+}) {
   return (
-    <span className="inline-flex items-center justify-center text-[rgba(255,255,255,0.78)]">
+    <span
+      className={`inline-flex items-center justify-center ${
+        active ? "text-[#1f1910]" : "text-[rgba(255,255,255,0.78)]"
+      }`}
+    >
       {name === "users" ? (
         <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />

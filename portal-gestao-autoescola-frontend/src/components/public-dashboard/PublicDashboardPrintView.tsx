@@ -28,7 +28,7 @@ export function PublicDashboardPrintView({
           </div>
           <div className="pdf-hero-copy">
             <span className="pdf-kicker">Relatorio premium do aluno</span>
-            <h1>Evolução do Aluno</h1>
+            <h1>Sua Jornada</h1>
             <p>
               Acompanhe aula por aula o desempenho, a média registrada e os pontos
               de melhoria.

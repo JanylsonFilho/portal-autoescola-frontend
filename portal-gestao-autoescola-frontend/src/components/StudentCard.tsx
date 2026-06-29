@@ -76,7 +76,7 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 xl:grid-cols-[320px_minmax(0,1fr)_290px_56px]">
+      <div className="mt-5 grid gap-3 xl:grid-cols-[320px_minmax(0,1fr)_290px]">
         <Button
           onClick={() => navigate(`/alunos/${student.id}/avaliacoes/nova`)}
           className="w-full gap-3 py-3.5 text-base"
@@ -100,12 +100,6 @@ export function StudentCard({ student, onCopied }: StudentCardProps) {
           <CardActionIcon name="link" />
           Copiar link
         </Button>
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)] text-[rgba(255,255,255,0.82)]"
-        >
-          <CardActionIcon name="more" />
-        </button>
       </div>
     </article>
   )
@@ -120,7 +114,7 @@ function MetricColumn({ label, value }: { label: string; value: string }) {
   )
 }
 
-function CardActionIcon({ name }: { name: "star" | "eye" | "link" | "more" }) {
+function CardActionIcon({ name }: { name: "star" | "eye" | "link" }) {
   return (
     <span className="inline-flex items-center justify-center">
       {name === "star" ? (
@@ -139,13 +133,6 @@ function CardActionIcon({ name }: { name: "star" | "eye" | "link" | "more" }) {
           <path d="M10 13.5 14 9.5" />
           <path d="M7.5 15.5 5 18a3 3 0 1 0 4.2 4.2l2.5-2.5" />
           <path d="m16.5 8.5 2.5-2.5A3 3 0 0 0 14.8 1.8L12.3 4.3" />
-        </svg>
-      ) : null}
-      {name === "more" ? (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-          <circle cx="5" cy="12" r="1.8" />
-          <circle cx="12" cy="12" r="1.8" />
-          <circle cx="19" cy="12" r="1.8" />
         </svg>
       ) : null}
     </span>

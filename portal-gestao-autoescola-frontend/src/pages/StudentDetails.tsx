@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { type ReactNode, useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { Button } from "../components/Button"
 import { StatusBadge } from "../components/StatusBadge"
@@ -32,31 +32,33 @@ export function StudentDetails() {
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
+  const [historyActionError, setHistoryActionError] = useState<string | null>(null)
+  const [deletingEvaluationId, setDeletingEvaluationId] = useState<number | null>(null)
 
-  useEffect(() => {
-    async function loadStudentDetails() {
-      if (Number.isNaN(studentId)) {
-        setError("Aluno inválido")
-        setLoading(false)
-        return
-      }
-
-      setLoading(true)
-      setError(null)
-      try {
-        const [studentData, evaluationsData] = await Promise.all([
-          studentService.getById(studentId),
-          evaluationService.listByStudent(studentId),
-        ])
-        setStudent(studentData)
-        setEvaluations(evaluationsData)
-      } catch (err) {
-        setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
-      } finally {
-        setLoading(false)
-      }
+  async function loadStudentDetails() {
+    if (Number.isNaN(studentId)) {
+      setError("Aluno inválido")
+      setLoading(false)
+      return
     }
 
+    setLoading(true)
+    setError(null)
+    try {
+      const [studentData, evaluationsData] = await Promise.all([
+        studentService.getById(studentId),
+        evaluationService.listByStudent(studentId),
+      ])
+      setStudent(studentData)
+      setEvaluations(evaluationsData)
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
     loadStudentDetails()
   }, [studentId])
 
@@ -67,17 +69,48 @@ export function StudentDetails() {
     window.setTimeout(() => setCopied(null), 2200)
   }
 
-  const latestObservation = useMemo(() => {
-    if (evaluations.length === 0) return "Nenhuma observacao registrada até o momento."
-    return evaluations[evaluations.length - 1]?.observations || "Sem observações nesta aula."
+  async function handleDeleteEvaluation(evaluationId: number) {
+    const confirmed = window.confirm("Deseja realmente excluir esta aula avaliada?")
+    if (!confirmed) return
+
+    setHistoryActionError(null)
+    setDeletingEvaluationId(evaluationId)
+    try {
+      await evaluationService.delete(studentId, evaluationId)
+      await loadStudentDetails()
+    } catch (err) {
+      setHistoryActionError(getApiErrorMessage(err, "Não foi possível excluir a avaliação"))
+    } finally {
+      setDeletingEvaluationId(null)
+    }
+  }
+
+  const sortedEvaluations = useMemo(() => {
+    return [...evaluations].sort((left, right) => {
+      if (left.lesson_number !== right.lesson_number) {
+        return right.lesson_number - left.lesson_number
+      }
+
+      const dateDifference = new Date(right.lesson_date).getTime() - new Date(left.lesson_date).getTime()
+      if (dateDifference !== 0) {
+        return dateDifference
+      }
+
+      return right.id - left.id
+    })
   }, [evaluations])
 
-  const totalPages = Math.max(1, Math.ceil(evaluations.length / evaluationsPerPage))
+  const latestObservation = useMemo(() => {
+    if (sortedEvaluations.length === 0) return "Nenhuma observacao registrada até o momento."
+    return sortedEvaluations[0]?.observations || "Sem observações nesta aula."
+  }, [sortedEvaluations])
 
-  const páginatedEvaluations = useMemo(() => {
+  const totalPages = Math.max(1, Math.ceil(sortedEvaluations.length / evaluationsPerPage))
+
+  const paginatedEvaluations = useMemo(() => {
     const startIndex = (currentPage - 1) * evaluationsPerPage
-    return evaluations.slice(startIndex, startIndex + evaluationsPerPage)
-  }, [currentPage, evaluations])
+    return sortedEvaluations.slice(startIndex, startIndex + evaluationsPerPage)
+  }, [currentPage, sortedEvaluations])
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(page, totalPages))
@@ -101,10 +134,7 @@ export function StudentDetails() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-3xl">
-              <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-                Olá, Janylson! <span className="ml-1">👋</span>
-              </p>
-              <div className="mt-5 inline-flex rounded-full border border-[rgba(214,181,65,0.34)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
+              <div className="inline-flex rounded-full border border-[rgba(214,181,65,0.34)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
                 Perfil do aluno
               </div>
               <h1 className="mt-4 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
@@ -210,8 +240,8 @@ export function StudentDetails() {
             </div>
             <p className="mt-4 text-sm text-[rgba(255,255,255,0.42)]">
               Ultima atualizacao:{" "}
-              {evaluations[evaluations.length - 1]
-                ? formatDate(evaluations[evaluations.length - 1].lesson_date)
+              {sortedEvaluations[0]
+                ? formatDate(sortedEvaluations[0].lesson_date)
                 : formatDate(student.updated_at)}
             </p>
           </div>
@@ -231,14 +261,19 @@ export function StudentDetails() {
             </p>
           ) : (
             <div className="mt-6 space-y-4">
-              {páginatedEvaluations.map((evaluation) => (
+              {historyActionError ? (
+                <p className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  {historyActionError}
+                </p>
+              ) : null}
+              {paginatedEvaluations.map((evaluation) => (
                 <div
                   key={evaluation.id}
-                  className="rounded-[22px] border border-[rgba(214,181,65,0.14)] bg-[radial-gradient(circle_at_top,_rgba(214,181,65,0.05),_transparent_26%),linear-gradient(180deg,rgba(30,27,22,0.98)_0%,rgba(22,21,18,0.98)_100%)] p-4"
+                  className="rounded-[22px] border border-[rgba(214,181,65,0.14)] bg-[radial-gradient(circle_at_top,_rgba(214,181,65,0.05),_transparent_26%),linear-gradient(180deg,rgba(30,27,22,0.98)_0%,rgba(22,21,18,0.98)_100%)] p-4 sm:p-5"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                     <div className="flex flex-wrap items-center gap-5 text-sm text-white">
-                      <span className="inline-flex items-center gap-2 font-semibold">
+                      <span className="inline-flex items-center gap-2 font-semibold text-xl">
                         <InlineIcon name="lesson" />
                         Aula {evaluation.lesson_number}
                       </span>
@@ -247,41 +282,80 @@ export function StudentDetails() {
                         {formatDate(evaluation.lesson_date)}
                       </span>
                     </div>
-                    <div className="rounded-xl border border-[rgba(214,181,65,0.24)] bg-[rgba(92,76,22,0.18)] px-4 py-2 text-sm font-semibold text-[var(--accent-gold)]">
-                      Média da aula {formatScore(evaluation.average).replace(".", ",")}
+                    <div className="flex flex-wrap gap-3 xl:justify-end">
+                      <Link to={`/alunos/${studentId}/avaliacoes/${evaluation.id}/editar`}>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          className="min-w-[190px] gap-3 border-[rgba(214,181,65,0.46)] px-5 py-3 text-base text-[var(--accent-gold)] hover:bg-[rgba(214,181,65,0.08)]"
+                        >
+                          <HistoryActionIcon name="edit" />
+                          Editar aula
+                        </Button>
+                      </Link>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => void handleDeleteEvaluation(evaluation.id)}
+                        loading={deletingEvaluationId === evaluation.id}
+                        className="min-w-[190px] gap-3 border-red-500/50 text-red-300 hover:bg-red-500/10 hover:text-red-200"
+                      >
+                        <HistoryActionIcon name="delete" />
+                        Excluir aula
+                      </Button>
                     </div>
                   </div>
 
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {criteriaLabels.map((criterion) => (
-                      <div
-                        key={criterion.key}
-                        className="rounded-[16px] border border-[rgba(214,181,65,0.12)] bg-[rgba(17,18,21,0.54)] px-3 py-3"
-                      >
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-[rgba(255,255,255,0.45)]">
-                          {criterion.label}
+                  <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_460px]">
+                    <div className="space-y-4">
+                      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                        {criteriaLabels.map((criterion) => (
+                          <div
+                            key={criterion.key}
+                            className="rounded-[16px] border border-[rgba(214,181,65,0.12)] bg-[rgba(17,18,21,0.54)] px-4 py-4"
+                          >
+                            <p className="text-[10px] uppercase tracking-[0.18em] text-[rgba(255,255,255,0.45)]">
+                              {criterion.label}
+                            </p>
+                            <p className="mt-4 text-3xl font-semibold leading-none text-[var(--accent-gold)]">
+                              {formatScore(evaluation[criterion.key])}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="rounded-[18px] border border-[rgba(214,181,65,0.12)] bg-[rgba(17,18,21,0.5)] px-4 py-4">
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-[rgba(255,255,255,0.42)]">
+                          Observações do instrutor
                         </p>
-                        <p className="mt-2 text-3xl font-semibold leading-none text-[var(--accent-gold)]">
-                          {formatScore(evaluation[criterion.key])}
+                        <p className="mt-3 text-sm leading-7 text-[rgba(255,255,255,0.76)]">
+                          {evaluation.observations || "Sem observações nesta aula."}
                         </p>
                       </div>
-                    ))}
-                  </div>
+                    </div>
 
-                  <div className="mt-3 rounded-[18px] border border-[rgba(214,181,65,0.12)] bg-[rgba(17,18,21,0.5)] px-4 py-4">
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-[rgba(255,255,255,0.42)]">
-                      Observações do instrutor
-                    </p>
-                    <p className="mt-2 text-sm leading-7 text-[rgba(255,255,255,0.76)]">
-                      {evaluation.observations || "Sem observações nesta aula."}
-                    </p>
+                    <div className="flex flex-col justify-end">
+                      <div className="rounded-[20px] border border-[rgba(214,181,65,0.22)] bg-[linear-gradient(180deg,rgba(60,49,24,0.28)_0%,rgba(39,34,24,0.46)_100%)] px-5 py-6">
+                        <div className="flex items-center gap-5">
+                          <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-[rgba(214,181,65,0.28)] bg-[rgba(214,181,65,0.08)] text-[var(--accent-gold)]">
+                            <AverageIcon />
+                          </span>
+                          <div className="min-w-0 border-l border-[rgba(255,255,255,0.12)] pl-5">
+                            <p className="text-[15px] text-[rgba(255,255,255,0.72)]">Média da aula</p>
+                            <p className="mt-2 text-5xl font-bold leading-none text-[var(--accent-gold)]">
+                              {formatScore(evaluation.average).replace(".", ",")}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
 
               <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.08)] pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm text-[rgba(255,255,255,0.46)]">
-                  Mostrando {páginatedEvaluations.length} aula(s) nesta página
+                  Mostrando {paginatedEvaluations.length} aula(s) nesta página
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
@@ -354,7 +428,7 @@ function SummaryRow({
 }: {
   icon: "period" | "lessons" | "status"
   title: string
-  value: React.ReactNode
+  value: ReactNode
 }) {
   return (
     <div className="flex items-start gap-4">
@@ -473,6 +547,38 @@ function InlineIcon({ name }: { name: "lesson" | "date" }) {
         </svg>
       ) : null}
     </>
+  )
+}
+
+function HistoryActionIcon({ name }: { name: "edit" | "delete" }) {
+  return (
+    <>
+      {name === "edit" ? (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="m4 20 4.5-1 9-9a2.1 2.1 0 0 0-3-3l-9 9L4 20Z" />
+          <path d="m13.5 6.5 4 4" />
+        </svg>
+      ) : null}
+      {name === "delete" ? (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M4 7h16" />
+          <path d="M9 7V4h6v3" />
+          <path d="M7 7v11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7" />
+          <path d="M10 11v5M14 11v5" />
+        </svg>
+      ) : null}
+    </>
+  )
+}
+
+function AverageIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M5 19V9" />
+      <path d="M11 19V5" />
+      <path d="M17 19v-8" />
+      <path d="M3 19h18" />
+    </svg>
   )
 }
 

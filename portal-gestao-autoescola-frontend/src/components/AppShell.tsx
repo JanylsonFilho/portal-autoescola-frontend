@@ -2,15 +2,15 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom"
 import { useAuth } from "../contexts/AuthContext"
 
 const primaryNavigation = [
-  { to: "/dashboard", label: "Visão geral", icon: "overview" },
-  { to: "/alunos", label: "Alunos", icon: "students" },
-  { to: "/alunos/novo", label: "Cadastrar aluno", icon: "plus" },
-  { to: "/avaliacoes", label: "Avaliações", icon: "star" },
+  { to: "/dashboard", label: "Visão geral", icon: "overview", end: true },
+  { to: "/alunos", label: "Alunos", icon: "students", end: true },
+  { to: "/alunos/novo", label: "Cadastrar aluno", icon: "plus", end: true },
+  { to: "/avaliacoes", label: "Avaliações", icon: "star", end: true },
 ]
 
 const secondaryNavigation = [
-  { to: "/relatorios", label: "Relatórios", icon: "chart" },
-  { to: "/configuracoes", label: "Configurações", icon: "settings" },
+  { to: "/relatorios", label: "Relatórios", icon: "chart", end: true },
+  { to: "/configuracoes", label: "Configurações", icon: "settings", end: true },
 ]
 
 export function AppShell() {
@@ -29,17 +29,13 @@ export function AppShell() {
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(182,156,63,0.14),_transparent_26%),linear-gradient(180deg,var(--bg-page)_0%,var(--bg-page-deep)_100%)] text-[var(--text-primary)]">
       <div className="flex min-h-screen flex-col lg:flex-row">
         <aside className="border-b border-[rgba(255,255,255,0.08)] bg-[linear-gradient(180deg,#0d0e10_0%,#121315_100%)] px-4 py-4 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[320px] lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r lg:px-6 lg:py-5">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-4 lg:justify-center">
+            <div className="flex flex-1 items-center justify-center">
               <img
                 src="/logo-autoescolaximenes.png"
                 alt="Autoescola Ximenes"
                 className="h-12 w-auto object-contain"
               />
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-[var(--text-muted)]">Portal oficial</p>
-                <h1 className="text-[15px] font-semibold text-white">Painel da Autoescola</h1>
-              </div>
             </div>
             <button
               onClick={handleLogout}
@@ -69,6 +65,7 @@ export function AppShell() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.end}
                 className={({ isActive }) =>
                   `flex min-w-fit items-center gap-4 rounded-2xl border px-4 py-4 text-[15px] font-medium transition ${
                     isActive
@@ -94,6 +91,7 @@ export function AppShell() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.end}
                 className={({ isActive }) =>
                   `flex items-center gap-4 rounded-2xl border px-4 py-4 text-left text-[15px] font-medium transition ${
                     isActive

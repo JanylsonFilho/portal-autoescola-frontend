@@ -59,10 +59,7 @@ export function CreateStudent() {
     <div className="space-y-6">
       <section className="premium-panel overflow-hidden border-[rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_top_right,_rgba(214,181,65,0.12),_transparent_24%),linear-gradient(180deg,#101113_0%,#18191c_100%)] p-6 lg:p-10">
         <div className="max-w-3xl">
-          <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-            Olá, {instructor?.name ?? "Instrutor"}! <span className="ml-1">👋</span>
-          </p>
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
+          <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
             Cadastro rápido
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">

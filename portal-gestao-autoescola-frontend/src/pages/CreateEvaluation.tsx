@@ -6,8 +6,10 @@ import { Select } from "../components/Select"
 import { StatusBadge } from "../components/StatusBadge"
 import { evaluationService } from "../services/evaluationService"
 import { studentService } from "../services/studentService"
+import type { Evaluation } from "../types/Evaluation"
 import type { Student } from "../types/Student"
 import { getApiErrorMessage } from "../utils/getApiErrorMessage"
+import { formatDate } from "../utils/formatDate"
 import { formatScore } from "../utils/formatScore"
 import { formatWhatsapp } from "../utils/formatWhatsapp"
 
@@ -24,11 +26,22 @@ const scoreFields = [
 type ScoreKey = (typeof scoreFields)[number]["key"]
 const scoreOptions = Array.from({ length: 11 }, (_, index) => index)
 
+function normalizeScoreValue(value: number | string | null | undefined) {
+  if (value === null || value === undefined || value === "") {
+    return "0"
+  }
+
+  return String(Number(value))
+}
+
 export function CreateEvaluation() {
-  const { id } = useParams()
+  const { id, evaluationId } = useParams()
   const navigate = useNavigate()
   const studentId = Number(id)
+  const parsedEvaluationId = evaluationId ? Number(evaluationId) : null
+  const isEditMode = parsedEvaluationId !== null && !Number.isNaN(parsedEvaluationId)
   const [student, setStudent] = useState<Student | null>(null)
+  const [evaluations, setEvaluations] = useState<Evaluation[]>([])
   const [form, setForm] = useState<Record<ScoreKey, string> & {
     lesson_number: string
     lesson_date: string
@@ -56,18 +69,50 @@ export function CreateEvaluation() {
         setLoadingStudent(false)
         return
       }
+
+      if (evaluationId && !isEditMode) {
+        setError("Avaliação inválida")
+        setLoadingStudent(false)
+        return
+      }
       try {
-        const data = await studentService.getById(studentId)
-        setStudent(data)
+        const [studentData, evaluationData, selectedEvaluation] = await Promise.all([
+          studentService.getById(studentId),
+          evaluationService.listByStudent(studentId),
+          isEditMode && parsedEvaluationId !== null
+            ? evaluationService.getById(studentId, parsedEvaluationId)
+            : Promise.resolve(null),
+        ])
+        setStudent(studentData)
+        setEvaluations(evaluationData)
+        if (selectedEvaluation) {
+          setForm({
+            lesson_number: String(selectedEvaluation.lesson_number),
+            lesson_date: selectedEvaluation.lesson_date,
+            clutch_score: normalizeScoreValue(selectedEvaluation.clutch_score),
+            gears_score: normalizeScoreValue(selectedEvaluation.gears_score),
+            parking_score: normalizeScoreValue(selectedEvaluation.parking_score),
+            mirrors_score: normalizeScoreValue(selectedEvaluation.mirrors_score),
+            signaling_score: normalizeScoreValue(selectedEvaluation.signaling_score),
+            emotional_control_score: normalizeScoreValue(selectedEvaluation.emotional_control_score),
+            general_safety_score: normalizeScoreValue(selectedEvaluation.general_safety_score),
+            observations: selectedEvaluation.observations ?? "",
+          })
+        }
       } catch (err) {
-        setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
+        setError(
+          getApiErrorMessage(
+            err,
+            isEditMode ? "Não foi possível carregar a avaliação" : "Não foi possível carregar o aluno",
+          ),
+        )
       } finally {
         setLoadingStudent(false)
       }
     }
 
     loadStudent()
-  }, [studentId])
+  }, [evaluationId, isEditMode, parsedEvaluationId, studentId])
 
   const lessonAverage = useMemo(() => {
     const values = scoreFields.map((field) => Number(form[field.key]) || 0)
@@ -75,13 +120,24 @@ export function CreateEvaluation() {
     return total / values.length
   }, [form])
 
+  const latestEvaluation = useMemo(() => {
+    if (evaluations.length === 0) return null
+
+    return [...evaluations].sort((left, right) => {
+      if (left.lesson_number !== right.lesson_number) {
+        return right.lesson_number - left.lesson_number
+      }
+      return new Date(right.lesson_date).getTime() - new Date(left.lesson_date).getTime()
+    })[0]
+  }, [evaluations])
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     setError(null)
     setLoading(true)
 
     try {
-      await evaluationService.create(studentId, {
+      const payload = {
         lesson_number: Number(form.lesson_number),
         lesson_date: form.lesson_date,
         clutch_score: Number(form.clutch_score),
@@ -92,10 +148,21 @@ export function CreateEvaluation() {
         emotional_control_score: Number(form.emotional_control_score),
         general_safety_score: Number(form.general_safety_score),
         observations: form.observations,
-      })
+      }
+
+      if (isEditMode && parsedEvaluationId !== null) {
+        await evaluationService.update(studentId, parsedEvaluationId, payload)
+      } else {
+        await evaluationService.create(studentId, payload)
+      }
       navigate(`/alunos/${studentId}`)
     } catch (err) {
-      setError(getApiErrorMessage(err, "Não foi possível salvar a avaliação"))
+      setError(
+        getApiErrorMessage(
+          err,
+          isEditMode ? "Não foi possível salvar as alterações da avaliação" : "Não foi possível salvar a avaliação",
+        ),
+      )
     } finally {
       setLoading(false)
     }
@@ -121,17 +188,16 @@ export function CreateEvaluation() {
     <div className="space-y-6">
       <section className="premium-panel overflow-hidden border-[rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_top_right,_rgba(214,181,65,0.12),_transparent_24%),linear-gradient(180deg,#101113_0%,#18191c_100%)] p-6 lg:p-10">
         <div className="max-w-3xl">
-          <p className="text-[15px] font-medium text-[var(--accent-gold)]">
-            Olá, Janylson! <span className="ml-1">👋</span>
-          </p>
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
-            Nova avaliação
+          <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--accent-gold)]">
+            {isEditMode ? "Editar avaliação" : "Nova avaliação"}
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-            Registrar avaliação
+            {isEditMode ? "Editar aula avaliada" : "Registrar avaliação"}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-            Preencha os dados abaixo para registrar o desempenho do aluno nesta aula.
+            {isEditMode
+              ? "Atualize os dados abaixo para corrigir ou complementar a avaliação já registrada."
+              : "Preencha os dados abaixo para registrar o desempenho do aluno nesta aula."}
           </p>
         </div>
       </section>
@@ -174,6 +240,65 @@ export function CreateEvaluation() {
             <p className="mt-4 text-lg text-[rgba(255,255,255,0.76)]">
               Prévia da média com esta avaliação
             </p>
+          </div>
+
+          <div className="mt-5 rounded-[24px] border border-[rgba(214,181,65,0.18)] bg-[rgba(17,18,21,0.52)] p-5">
+            <div className="flex items-start gap-4">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[rgba(214,181,65,0.24)] bg-[rgba(214,181,65,0.08)] text-[var(--accent-gold)]">
+                <InfoIcon name="latest" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-[0.32em] text-[rgba(255,255,255,0.48)]">
+                  Última avaliação
+                </p>
+                <h3 className="mt-2 text-2xl font-semibold text-white">
+                  {latestEvaluation ? `Aula ${latestEvaluation.lesson_number}` : "Sem registros anteriores"}
+                </h3>
+                <p className="mt-2 text-sm text-[rgba(255,255,255,0.62)]">
+                  {latestEvaluation
+                    ? formatDate(latestEvaluation.lesson_date)
+                    : "Assim que o aluno tiver uma avaliação salva, ela aparece aqui."}
+                </p>
+              </div>
+            </div>
+
+            {latestEvaluation ? (
+              <>
+                <div className="mt-5 rounded-[18px] border border-[rgba(214,181,65,0.16)] bg-[rgba(214,181,65,0.06)] px-4 py-4">
+                  <p className="text-[11px] uppercase tracking-[0.24em] text-[rgba(255,255,255,0.52)]">
+                    Média da aula
+                  </p>
+                  <p className="mt-3 text-4xl font-bold leading-none text-[var(--accent-gold)]">
+                    {formatScore(latestEvaluation.average).replace(".", ",")}
+                  </p>
+                </div>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {scoreFields.map((field) => (
+                    <div
+                      key={field.key}
+                      className="rounded-[16px] border border-[rgba(214,181,65,0.12)] bg-[rgba(255,255,255,0.02)] px-4 py-3"
+                    >
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[rgba(255,255,255,0.45)]">
+                        {field.label}
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold text-[var(--accent-gold)]">
+                        {formatScore(latestEvaluation[field.key])}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 rounded-[18px] border border-[rgba(214,181,65,0.12)] bg-[rgba(255,255,255,0.02)] px-4 py-4">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[rgba(255,255,255,0.42)]">
+                    Observações do instrutor
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-[rgba(255,255,255,0.76)]">
+                    {latestEvaluation.observations || "Sem observações registradas na última avaliação."}
+                  </p>
+                </div>
+              </>
+            ) : null}
           </div>
         </section>
 
@@ -256,7 +381,7 @@ export function CreateEvaluation() {
             <div className="flex flex-wrap gap-3">
               <Button type="submit" loading={loading} className="min-w-[240px] gap-3 py-4 text-base">
                 <FormIcon name="save" />
-                Salvar avaliação
+                {isEditMode ? "Salvar alterações" : "Salvar avaliação"}
               </Button>
               <Link to={`/alunos/${studentId}`}>
                 <Button type="button" variant="ghost" className="min-w-[180px] py-4 text-base">
@@ -293,7 +418,7 @@ function InfoRow({
   )
 }
 
-function InfoIcon({ name }: { name: "category" | "instructor" | "lessons" | "status" }) {
+function InfoIcon({ name }: { name: "category" | "instructor" | "lessons" | "status" | "latest" }) {
   return (
     <>
       {name === "category" ? (
@@ -321,6 +446,12 @@ function InfoIcon({ name }: { name: "category" | "instructor" | "lessons" | "sta
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6l-7-3Z" />
           <circle cx="12" cy="11" r="2" />
+        </svg>
+      ) : null}
+      {name === "latest" ? (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M12 7v5l3 2" />
+          <circle cx="12" cy="12" r="8" />
         </svg>
       ) : null}
     </>

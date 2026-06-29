@@ -35,6 +35,7 @@ export function AppRoutes() {
         <Route path="/alunos/:id" element={<StudentDetails />} />
         <Route path="/alunos/:id/editar" element={<EditStudent />} />
         <Route path="/alunos/:id/avaliacoes/nova" element={<CreateEvaluation />} />
+        <Route path="/alunos/:id/avaliacoes/:evaluationId/editar" element={<CreateEvaluation />} />
         <Route path="/avaliacoes" element={<Evaluations />} />
         <Route path="/relatorios" element={<Reports />} />
         <Route path="/configuracoes" element={<Settings />} />

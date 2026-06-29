@@ -34,6 +34,8 @@ export function PublicDashboardScreenView({
   onNextPage,
   onPrint,
 }: PublicDashboardScreenViewProps) {
+  const averageTrend = getAverageTrend(dashboard)
+
   return (
     <div className="public-dashboard-screen min-h-screen bg-[radial-gradient(circle_at_top,_rgba(214,181,65,0.08),_transparent_20%),linear-gradient(180deg,#111214_0%,#0a0b0d_100%)] px-4 py-8 text-zinc-100 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-4">
@@ -46,7 +48,7 @@ export function PublicDashboardScreenView({
             />
           </div>
           <h1 className="mt-6 text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl">
-            Evolução do Aluno
+            Sua Jornada
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[rgba(255,255,255,0.72)] sm:text-lg">
             Acompanhe aula por aula o desempenho, a média registrada e os pontos de melhoria.
@@ -71,6 +73,7 @@ export function PublicDashboardScreenView({
             value={formatScore(dashboard.general_average).replace(".", ",")}
             icon="star"
             highlight
+            trend={averageTrend}
           />
           <PublicMetric
             label="Aulas"
@@ -78,13 +81,11 @@ export function PublicDashboardScreenView({
             icon="clipboard"
           />
           <div className="rounded-[24px] border border-[rgba(214,181,65,0.24)] bg-[linear-gradient(180deg,rgba(38,35,29,0.96)_0%,rgba(25,24,21,0.98)_100%)] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
-            <div className="flex items-start gap-3">
+            <div className="flex flex-col items-center gap-3 text-center">
               <MetricIcon name="status" />
-              <div className="min-w-0 flex-1">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[rgba(255,255,255,0.55)]">Status</p>
-                <div className="mt-3 flex min-w-0 items-start">
-                  <StatusBadge status={dashboard.status} />
-                </div>
+              <p className="text-[11px] uppercase tracking-[0.24em] text-[rgba(255,255,255,0.55)]">Status</p>
+              <div className="flex min-w-0 items-center justify-center">
+                <StatusBadge status={dashboard.status} />
               </div>
             </div>
           </div>
@@ -299,11 +300,13 @@ function PublicMetric({
   value,
   icon,
   highlight,
+  trend,
 }: {
   label: string
   value: string | number
   icon: "student" | "shield" | "instructor" | "star" | "clipboard"
   highlight?: boolean
+  trend?: "up" | "down" | null
 }) {
   const displayValue = typeof value === "number" ? formatScore(value) : value
 
@@ -315,17 +318,56 @@ function PublicMetric({
           : "border-[rgba(214,181,65,0.24)] bg-[linear-gradient(180deg,rgba(38,35,29,0.96)_0%,rgba(25,24,21,0.98)_100%)] text-white"
       }`}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex flex-col items-center gap-3 text-center">
         <MetricIcon name={icon} />
-        <div className="min-w-0">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[rgba(255,255,255,0.55)]">{label}</p>
-          <p className={`mt-2 ${highlight ? "text-4xl font-bold text-[var(--accent-gold)]" : "text-[18px] font-semibold text-white"}`}>
+        <p className="text-[11px] uppercase tracking-[0.24em] text-[rgba(255,255,255,0.55)]">{label}</p>
+        <div className="flex min-w-0 items-center justify-center gap-2">
+          <p
+            className={`min-w-0 break-words ${highlight ? "text-4xl font-bold text-[var(--accent-gold)]" : "text-[18px] font-semibold text-white"}`}
+          >
             {displayValue}
           </p>
+          {trend ? <TrendIndicator trend={trend} /> : null}
         </div>
       </div>
     </div>
   )
+}
+
+function TrendIndicator({ trend }: { trend: "up" | "down" }) {
+  return (
+    <span
+      className={`inline-flex items-center justify-center rounded-full border p-1 ${
+        trend === "up"
+          ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-300"
+          : "border-red-400/40 bg-red-500/10 text-red-300"
+      }`}
+      aria-label={trend === "up" ? "Upgrade de média" : "Downgrade de média"}
+      title={trend === "up" ? "Upgrade de média" : "Downgrade de média"}
+    >
+      {trend === "up" ? (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="m6 14 6-6 6 6" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="m6 10 6 6 6-6" />
+        </svg>
+      )}
+    </span>
+  )
+}
+
+function getAverageTrend(dashboard: PublicDashboard): "up" | "down" | null {
+  if (dashboard.evolution.length < 2) return null
+
+  const previousLessons = dashboard.evolution.slice(0, -1)
+  const previousAverage =
+    previousLessons.reduce((total, lesson) => total + lesson.average, 0) / previousLessons.length
+
+  if (dashboard.general_average > previousAverage) return "up"
+  if (dashboard.general_average < previousAverage) return "down"
+  return null
 }
 
 function MetricIcon({ name }: { name: "student" | "shield" | "instructor" | "star" | "clipboard" | "status" }) {
