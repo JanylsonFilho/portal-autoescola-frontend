@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { Button } from "../components/Button"
 import { evaluationService } from "../services/evaluationService"
 import type { InstructorEvaluation } from "../types/Evaluation"
+import { getEvaluationCriteriaLabel } from "../utils/evaluationCriteria"
 import { formatDate } from "../utils/formatDate"
 import { getApiErrorMessage } from "../utils/getApiErrorMessage"
 
@@ -156,8 +157,14 @@ export function Evaluations() {
               <div className="mt-5 grid gap-3 md:grid-cols-3 xl:grid-cols-7">
                 <ScoreCell label="Embreagem" value={evaluation.clutch_score} />
                 <ScoreCell label="Marchas" value={evaluation.gears_score} />
-                <ScoreCell label="Baliza" value={evaluation.parking_score} />
-                <ScoreCell label="Retrovisores" value={evaluation.mirrors_score} />
+                <ScoreCell
+                  label={getEvaluationCriteriaLabel(evaluation.category, "parking_score", "Baliza")}
+                  value={evaluation.parking_score}
+                />
+                <ScoreCell
+                  label={getEvaluationCriteriaLabel(evaluation.category, "mirrors_score", "Retrovisores")}
+                  value={evaluation.mirrors_score}
+                />
                 <ScoreCell label="Sinalização" value={evaluation.signaling_score} />
                 <ScoreCell label="Controle emocional" value={evaluation.emotional_control_score} />
                 <ScoreCell label="Segurança geral" value={evaluation.general_safety_score} />

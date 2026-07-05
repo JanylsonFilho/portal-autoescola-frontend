@@ -11,7 +11,7 @@ import { StatusBadge } from "../StatusBadge"
 import type { PublicDashboard } from "../../types/Student"
 import { formatDate } from "../../utils/formatDate"
 import { formatScore } from "../../utils/formatScore"
-import { publicDashboardLabels } from "./PublicDashboardShared"
+import { getPublicDashboardLabel } from "./PublicDashboardShared"
 
 interface PublicDashboardScreenViewProps {
   dashboard: PublicDashboard
@@ -42,7 +42,7 @@ export function PublicDashboardScreenView({
         <section className="rounded-[34px] border border-[rgba(214,181,65,0.3)] bg-[radial-gradient(circle_at_top,_rgba(214,181,65,0.08),_transparent_32%),linear-gradient(180deg,rgba(39,34,26,0.96)_0%,rgba(23,22,19,0.98)_100%)] p-6 text-center shadow-[0_36px_90px_rgba(0,0,0,0.42)] sm:p-9">
           <div className="inline-flex rounded-[22px] border border-[rgba(214,181,65,0.28)] bg-[rgba(92,76,22,0.14)] px-4 py-3">
             <img
-              src="/logo-autoescolaximenes.png"
+              src="/LOGO.png"
               alt="Autoescola Ximenes"
               className="h-8 w-auto object-contain sm:h-10"
             />
@@ -173,7 +173,11 @@ export function PublicDashboardScreenView({
                     className="rounded-[16px] border border-[rgba(214,181,65,0.14)] bg-[rgba(17,18,21,0.54)] px-3 py-3"
                   >
                     <p className="text-[10px] uppercase tracking-[0.18em] text-[rgba(255,255,255,0.45)]">
-                      {publicDashboardLabels[key]}
+                      {getPublicDashboardLabel(
+                        dashboard.category,
+                        key as keyof typeof latestEvaluation.scores,
+                        dashboard.criteria_labels,
+                      )}
                     </p>
                     <p className="mt-2 text-xl font-semibold text-[var(--accent-gold)]">
                       {formatScore(value)}
@@ -238,7 +242,11 @@ export function PublicDashboardScreenView({
                           className="border-b border-r border-[rgba(214,181,65,0.12)] px-3 py-3 last:border-r-0 lg:border-b-0"
                         >
                           <p className="text-[10px] uppercase tracking-[0.18em] text-[rgba(255,255,255,0.45)]">
-                            {publicDashboardLabels[key]}
+                            {getPublicDashboardLabel(
+                              dashboard.category,
+                              key as keyof typeof evaluation.scores,
+                              dashboard.criteria_labels,
+                            )}
                           </p>
                           <p className="mt-2 text-3xl font-semibold leading-none text-[var(--accent-gold)]">
                             {formatScore(value)}

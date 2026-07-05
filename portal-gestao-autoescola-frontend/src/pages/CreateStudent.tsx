@@ -15,6 +15,7 @@ export function CreateStudent() {
     name: "",
     whatsapp: "",
     total_classes: "20",
+    category: instructor?.category ?? "A",
   })
   const [createdStudent, setCreatedStudent] = useState<Student | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -38,10 +39,16 @@ export function CreateStudent() {
         name: form.name,
         whatsapp: form.whatsapp,
         total_classes: Number(form.total_classes),
+        category: form.category,
       })
       setCreatedStudent(student)
       setSuccess("Aluno cadastrado com sucesso.")
-      setForm({ name: "", whatsapp: "", total_classes: "20" })
+      setForm({
+        name: "",
+        whatsapp: "",
+        total_classes: "20",
+        category: instructor?.category ?? "A",
+      })
     } catch (err) {
       setError(getApiErrorMessage(err, "Não foi possível cadastrar o aluno"))
     } finally {
@@ -66,7 +73,7 @@ export function CreateStudent() {
             Novo aluno
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-9 text-[rgba(255,255,255,0.72)]">
-            O instrutor responsável e a categoria sao definidos automaticamente pelo login atual.
+            O instrutor responsável segue o login atual, mas a categoria do aluno pode ser ajustada entre A, B e D.
           </p>
         </div>
       </section>
@@ -84,8 +91,8 @@ export function CreateStudent() {
             <ContextRow
               icon="id"
               title="Categoria vinculada"
-              value={instructor?.category ?? "-"}
-              description="Definida automaticamente"
+              value={form.category}
+              description={`Inicia com a categoria ${instructor?.category ?? "-"} do instrutor e pode ser alterada.`}
             />
             <Divider />
             <ContextRow

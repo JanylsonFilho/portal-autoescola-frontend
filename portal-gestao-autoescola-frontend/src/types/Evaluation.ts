@@ -19,6 +19,7 @@ export interface Evaluation {
 
 export interface InstructorEvaluation extends Evaluation {
   student_name: string
+  category: string
   average: number
 }
 

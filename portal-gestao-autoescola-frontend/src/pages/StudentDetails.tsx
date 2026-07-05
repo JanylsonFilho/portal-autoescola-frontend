@@ -7,6 +7,7 @@ import { studentService } from "../services/studentService"
 import type { Evaluation } from "../types/Evaluation"
 import type { Student } from "../types/Student"
 import { buildDashboardUrl, copyToClipboard } from "../utils/copyToClipboard"
+import { getEvaluationCriteriaLabel } from "../utils/evaluationCriteria"
 import { formatDate } from "../utils/formatDate"
 import { formatScore } from "../utils/formatScore"
 import { formatWhatsapp } from "../utils/formatWhatsapp"
@@ -111,6 +112,15 @@ export function StudentDetails() {
     const startIndex = (currentPage - 1) * evaluationsPerPage
     return sortedEvaluations.slice(startIndex, startIndex + evaluationsPerPage)
   }, [currentPage, sortedEvaluations])
+
+  const categoryCriteriaLabels = useMemo(
+    () =>
+      criteriaLabels.map((criterion) => ({
+        ...criterion,
+        label: getEvaluationCriteriaLabel(student?.category, criterion.key, criterion.label),
+      })),
+    [student?.category],
+  )
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(page, totalPages))
@@ -309,7 +319,7 @@ export function StudentDetails() {
                   <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_460px]">
                     <div className="space-y-4">
                       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                        {criteriaLabels.map((criterion) => (
+                        {categoryCriteriaLabels.map((criterion) => (
                           <div
                             key={criterion.key}
                             className="rounded-[16px] border border-[rgba(214,181,65,0.12)] bg-[rgba(17,18,21,0.54)] px-4 py-4"

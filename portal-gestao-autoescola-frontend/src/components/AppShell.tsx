@@ -32,9 +32,9 @@ export function AppShell() {
           <div className="flex items-center justify-between gap-4 lg:justify-center">
             <div className="flex flex-1 items-center justify-center">
               <img
-                src="/logo-autoescolaximenes.png"
+                src="/LOGO.png"
                 alt="Autoescola Ximenes"
-                className="h-12 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
             </div>
             <button

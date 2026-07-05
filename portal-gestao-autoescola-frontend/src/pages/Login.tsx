@@ -39,9 +39,9 @@ export function Login() {
             <div className="max-w-[520px]">
               <div className="inline-flex rounded-[24px] border border-[rgba(214,181,65,0.22)] bg-[rgba(214,181,65,0.05)] px-5 py-3">
                 <img
-                  src="/logo-autoescolaximenes.png"
+                  src="/LOGO.png"
                   alt="Autoescola Ximenes"
-                  className="h-8 w-auto object-contain sm:h-10"
+                  className="h-10 w-auto object-contain sm:h-12"
                 />
               </div>
 
@@ -83,9 +83,9 @@ export function Login() {
               <div className="text-center">
                 <div className="mx-auto flex items-center justify-center rounded-[26px] border border-[rgba(214,181,65,0.28)] bg-[rgba(214,181,65,0.06)] px-5 py-4 shadow-[0_0_40px_rgba(214,181,65,0.12)]">
                   <img
-                    src="/logo-autoescolaximenes.png"
+                    src="/LOGO.png"
                     alt="Autoescola Ximenes"
-                    className="h-12 w-auto object-contain"
+                    className="h-14 w-auto object-contain"
                   />
                 </div>
                 <h2 className="mt-8 text-3xl font-bold text-white sm:text-4xl">Entrar no portal</h2>

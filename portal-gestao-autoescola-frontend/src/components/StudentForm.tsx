@@ -1,9 +1,11 @@
 import { Input } from "./Input"
+import { Select } from "./Select"
 
 interface StudentFormValues {
   name: string
   whatsapp: string
   total_classes: string
+  category: string
 }
 
 interface StudentFormProps {
@@ -55,6 +57,18 @@ export function StudentForm({ values, onChange, disabled }: StudentFormProps) {
         {phoneError ? <span className="text-xs text-red-400">{phoneError}</span> : null}
         <p className="text-sm text-[rgba(255,255,255,0.42)]">Digite DDD + número. Ex.: 85989551746</p>
       </div>
+
+      <Select
+        label="Categoria"
+        value={values.category}
+        onChange={(event) => update("category", event.target.value)}
+        className="py-4 text-base"
+        disabled={disabled}
+      >
+        <option value="A">Categoria A</option>
+        <option value="B">Categoria B</option>
+        <option value="D">Categoria D</option>
+      </Select>
 
       <Input
         label="Quantidade total de aulas"

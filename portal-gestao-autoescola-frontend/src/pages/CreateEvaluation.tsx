@@ -8,6 +8,7 @@ import { evaluationService } from "../services/evaluationService"
 import { studentService } from "../services/studentService"
 import type { Evaluation } from "../types/Evaluation"
 import type { Student } from "../types/Student"
+import { getEvaluationCriteriaHint, getEvaluationCriteriaLabel } from "../utils/evaluationCriteria"
 import { getApiErrorMessage } from "../utils/getApiErrorMessage"
 import { formatDate } from "../utils/formatDate"
 import { formatScore } from "../utils/formatScore"
@@ -130,6 +131,16 @@ export function CreateEvaluation() {
       return new Date(right.lesson_date).getTime() - new Date(left.lesson_date).getTime()
     })[0]
   }, [evaluations])
+
+  const criteriaFields = useMemo(
+    () =>
+      scoreFields.map((field) => ({
+        ...field,
+        label: getEvaluationCriteriaLabel(student?.category, field.key, field.label),
+        hint: getEvaluationCriteriaHint(student?.category, field.key, field.hint),
+      })),
+    [student?.category],
+  )
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -274,7 +285,7 @@ export function CreateEvaluation() {
                 </div>
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {scoreFields.map((field) => (
+                  {criteriaFields.map((field) => (
                     <div
                       key={field.key}
                       className="rounded-[16px] border border-[rgba(214,181,65,0.12)] bg-[rgba(255,255,255,0.02)] px-4 py-3"
@@ -328,7 +339,7 @@ export function CreateEvaluation() {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              {scoreFields.map((field) => (
+              {criteriaFields.map((field) => (
                 <div key={field.key}>
                   <div className="mb-2 flex items-center gap-2">
                     <label className="text-sm font-medium text-[var(--text-secondary)]">{field.label}</label>

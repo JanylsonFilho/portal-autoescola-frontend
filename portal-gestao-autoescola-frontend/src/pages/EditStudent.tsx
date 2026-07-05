@@ -10,7 +10,7 @@ export function EditStudent() {
   const { id } = useParams()
   const navigate = useNavigate()
   const studentId = Number(id)
-  const [form, setForm] = useState({ name: "", whatsapp: "", total_classes: "20" })
+  const [form, setForm] = useState({ name: "", whatsapp: "", total_classes: "20", category: "A" })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -29,6 +29,7 @@ export function EditStudent() {
           name: student.name,
           whatsapp: toLocalWhatsappDigits(student.whatsapp),
           total_classes: String(student.total_classes),
+          category: student.category,
         })
       } catch (err) {
         setError(getApiErrorMessage(err, "Não foi possível carregar o aluno"))
@@ -54,6 +55,7 @@ export function EditStudent() {
         name: form.name,
         whatsapp: form.whatsapp,
         total_classes: Number(form.total_classes),
+        category: form.category,
       })
       navigate(`/alunos/${studentId}`)
     } catch (err) {

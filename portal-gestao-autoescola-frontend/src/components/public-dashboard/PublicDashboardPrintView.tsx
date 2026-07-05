@@ -2,7 +2,7 @@ import { StatusBadge } from "../StatusBadge"
 import type { PublicDashboard } from "../../types/Student"
 import { formatDate } from "../../utils/formatDate"
 import { formatScore } from "../../utils/formatScore"
-import { chunkEvaluations, publicDashboardLabels } from "./PublicDashboardShared"
+import { chunkEvaluations, getPublicDashboardLabel } from "./PublicDashboardShared"
 
 interface PublicDashboardPrintViewProps {
   dashboard: PublicDashboard
@@ -21,7 +21,7 @@ export function PublicDashboardPrintView({
         <section className="pdf-hero">
           <div className="pdf-logo-wrap">
             <img
-              src="/logo-autoescolaximenes.png"
+              src="/LOGO.png"
               alt="Autoescola Ximenes"
               className="h-12 w-auto object-contain"
             />
@@ -122,7 +122,13 @@ export function PublicDashboardPrintView({
                   <div className="pdf-scores-grid">
                     {Object.entries(evaluation.scores).map(([key, value]) => (
                       <div key={key} className="pdf-score-card">
-                        <span>{publicDashboardLabels[key]}</span>
+                        <span>
+                          {getPublicDashboardLabel(
+                            dashboard.category,
+                            key as keyof typeof evaluation.scores,
+                            dashboard.criteria_labels,
+                          )}
+                        </span>
                         <strong>{formatScore(value)}</strong>
                       </div>
                     ))}

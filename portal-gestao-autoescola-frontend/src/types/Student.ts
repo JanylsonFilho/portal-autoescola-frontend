@@ -17,12 +17,14 @@ export interface CreateStudentPayload {
   name: string
   whatsapp: string
   total_classes: number
+  category: string
 }
 
 export interface UpdateStudentPayload {
   name: string
   whatsapp: string
   total_classes: number
+  category: string
 }
 
 export interface PublicDashboard {
@@ -49,10 +51,19 @@ export interface PublicDashboard {
       marchas: number
       baliza: number
       retrovisores: number
-      sinalização: number
+      sinalizacao: number
       controle_emocional: number
-      segurança_geral: number
+      seguranca_geral: number
     }
     observations: string | null
   }[]
+  criteria_labels?: {
+    embreagem: string
+    marchas: string
+    baliza: string
+    retrovisores: string
+    sinalizacao: string
+    controle_emocional: string
+    seguranca_geral: string
+  }
 }

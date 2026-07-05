@@ -19,7 +19,7 @@ export function Navbar() {
           className="flex items-center gap-3 text-left"
         >
           <img
-            src="/logo-autoescolaximenes.png"
+            src="/LOGO.png"
             alt="Autoescola Ximenes"
             className="h-10 w-auto object-contain"
           />
