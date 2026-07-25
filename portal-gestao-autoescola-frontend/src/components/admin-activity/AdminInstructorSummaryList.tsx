@@ -8,12 +8,12 @@ interface AdminInstructorSummaryListProps {
 export function AdminInstructorSummaryList({ instructors }: AdminInstructorSummaryListProps) {
   return (
     <section className="premium-panel border-[rgba(255,255,255,0.08)] bg-[linear-gradient(180deg,#141518_0%,#18191c_100%)] p-5 lg:p-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.24em] text-[var(--accent-gold)]">Visão por instrutor</p>
           <h2 className="mt-2 text-2xl font-semibold text-white">Quem está operando no período</h2>
         </div>
-        <span className="rounded-full border border-[rgba(214,181,65,0.28)] px-3 py-1 text-xs uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+        <span className="w-fit rounded-full border border-[rgba(214,181,65,0.28)] px-3 py-1 text-xs uppercase tracking-[0.2em] text-[var(--accent-gold)]">
           {instructors.length} perfis
         </span>
       </div>
@@ -24,13 +24,13 @@ export function AdminInstructorSummaryList({ instructors }: AdminInstructorSumma
             key={instructor.id}
             className="rounded-[24px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] p-5"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h3 className="text-xl font-semibold text-white">{instructor.name}</h3>
                 <p className="mt-1 text-sm text-[rgba(255,255,255,0.58)]">Categoria {instructor.category}</p>
               </div>
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${
                   instructor.evaluationsCount > 0
                     ? "bg-emerald-500/14 text-emerald-200"
                     : "bg-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.62)]"

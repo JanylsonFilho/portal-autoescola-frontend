@@ -32,7 +32,10 @@ export function AdminActivitySummaryCards({
 
   return (
     <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {cards.map((card, index) => (
+      {cards.map((card, index) => {
+        const isLongValue = card.label === "Última atividade"
+
+        return (
         <article
           key={card.label}
           className={`rounded-[24px] border p-5 ${
@@ -42,10 +45,17 @@ export function AdminActivitySummaryCards({
           }`}
         >
           <p className="text-sm text-[rgba(255,255,255,0.72)]">{card.label}</p>
-          <p className="mt-3 text-4xl font-bold text-white xl:text-5xl">{card.value}</p>
+          <p
+            className={`mt-3 font-bold text-white ${
+              isLongValue ? "break-words text-2xl sm:text-3xl xl:text-4xl" : "text-4xl xl:text-5xl"
+            }`}
+          >
+            {card.value}
+          </p>
           <p className="mt-3 text-sm text-[rgba(255,255,255,0.48)]">{card.helper}</p>
         </article>
-      ))}
+        )
+      })}
     </section>
   )
 }

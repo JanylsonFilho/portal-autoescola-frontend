@@ -143,12 +143,12 @@ export function AdminInstructorActivity() {
           <AdminInstructorSummaryList instructors={summary.instructors} />
 
           <section className="premium-panel border-[rgba(255,255,255,0.08)] bg-[linear-gradient(180deg,#141518_0%,#18191c_100%)] p-5 lg:p-6">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm uppercase tracking-[0.24em] text-[var(--accent-gold)]">Atividades realizadas</p>
                 <h2 className="mt-2 text-2xl font-semibold text-white">Avaliações mais recentes</h2>
               </div>
-              <p className="text-sm text-[rgba(255,255,255,0.56)]">Ordenação por registro mais recente</p>
+              <p className="text-sm text-[rgba(255,255,255,0.56)] sm:text-right">Ordenação por registro mais recente</p>
             </div>
 
             <div className="mt-6">

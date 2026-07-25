@@ -70,15 +70,15 @@ export function AdminActivityTable({ items }: AdminActivityTableProps) {
             key={item.evaluationId}
             className="rounded-[24px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] p-5"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0">
                 <p className="text-sm text-[rgba(255,255,255,0.56)]">
                   {formatDate(item.lessonDate)} • {formatTime(item.createdAt)}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold text-white">{item.student.name}</h3>
-                <p className="mt-1 text-sm text-[rgba(255,255,255,0.56)]">{item.instructor.name}</p>
+                <h3 className="mt-2 break-words text-lg font-semibold text-white">{item.student.name}</h3>
+                <p className="mt-1 break-words text-sm text-[rgba(255,255,255,0.56)]">{item.instructor.name}</p>
               </div>
-              <div className="rounded-[18px] border border-[rgba(214,181,65,0.18)] px-3 py-2 text-sm font-semibold text-[var(--accent-gold)]">
+              <div className="w-fit rounded-[18px] border border-[rgba(214,181,65,0.18)] px-3 py-2 text-sm font-semibold text-[var(--accent-gold)]">
                 {formatScore(item.averageScore).replace(".", ",")}
               </div>
             </div>
@@ -94,7 +94,7 @@ export function AdminActivityTable({ items }: AdminActivityTableProps) {
 
             <Link
               to={`/alunos/${item.student.id}`}
-              className="mt-4 inline-flex rounded-2xl border border-[rgba(214,181,65,0.28)] px-3 py-2 text-sm font-medium text-[var(--accent-gold)] transition hover:bg-[rgba(214,181,65,0.08)]"
+              className="mt-4 inline-flex w-full justify-center rounded-2xl border border-[rgba(214,181,65,0.28)] px-3 py-2 text-sm font-medium text-[var(--accent-gold)] transition hover:bg-[rgba(214,181,65,0.08)] sm:w-auto"
             >
               Ver detalhes do aluno
             </Link>
