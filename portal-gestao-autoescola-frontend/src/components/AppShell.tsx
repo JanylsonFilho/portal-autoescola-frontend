@@ -10,6 +10,7 @@ const primaryNavigation = [
 
 const secondaryNavigation = [
   { to: "/relatorios", label: "Relatórios", icon: "chart", end: true },
+  { to: "/admin/atividades-instrutores", label: "Atividade dos instrutores", icon: "pulse", end: true },
   { to: "/configuracoes", label: "Configurações", icon: "settings", end: true },
 ]
 
@@ -17,7 +18,7 @@ export function AppShell() {
   const { instructor, logout } = useAuth()
   const navigate = useNavigate()
   const visibleSecondaryNavigation = secondaryNavigation.filter((item) =>
-    item.to === "/relatorios" ? instructor?.role === "admin" : true,
+    item.to === "/relatorios" || item.to === "/admin/atividades-instrutores" ? instructor?.role === "admin" : true,
   )
 
   function handleLogout() {
@@ -148,6 +149,7 @@ function NavIcon({ name, active }: { name: string; active: boolean }) {
       {name === "plus" ? <PlusIcon /> : null}
       {name === "star" ? <StarIcon /> : null}
       {name === "chart" ? <ChartIcon /> : null}
+      {name === "pulse" ? <PulseIcon /> : null}
       {name === "settings" ? <SettingsIcon /> : null}
     </span>
   )
@@ -203,6 +205,14 @@ function SettingsIcon() {
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
       <path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 1 0 12 8.5Z" />
       <path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7.8 7.8 0 0 0-1.8-1l-.3-2.6h-4l-.3 2.6a7.8 7.8 0 0 0-1.8 1l-2.4-1-2 3.5 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7.8 7.8 0 0 0 1.8 1l.3 2.6h4l.3-2.6a7.8 7.8 0 0 0 1.8-1l2.4 1 2-3.5-2-1.5c.1-.3.1-.7.1-1Z" />
+    </svg>
+  )
+}
+
+function PulseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M3 12h4l2-4 4 8 2-4h6" />
     </svg>
   )
 }

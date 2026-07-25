@@ -1,3 +1,4 @@
+import { AdminInstructorActivity } from "../pages/AdminInstructorActivity"
 import { Navigate, Route, Routes } from "react-router-dom"
 import { AppShell } from "../components/AppShell"
 import { Evaluations } from "../pages/Evaluations"
@@ -38,6 +39,7 @@ export function AppRoutes() {
         <Route path="/alunos/:id/avaliacoes/:evaluationId/editar" element={<CreateEvaluation />} />
         <Route path="/avaliacoes" element={<Evaluations />} />
         <Route path="/relatorios" element={<Reports />} />
+        <Route path="/admin/atividades-instrutores" element={<AdminInstructorActivity />} />
         <Route path="/configuracoes" element={<Settings />} />
       </Route>
 
